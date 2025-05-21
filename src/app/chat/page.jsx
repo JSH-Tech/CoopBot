@@ -63,7 +63,6 @@ export default function ChatTestPage() {
         onChange={(e) => setMessage(e.target.value)}
         onSend={handleSend}
       />
-
       <QuestionResponseBar
         question="Question ?"
         onDetailsClick={() => console.log("Voir les détails")}
