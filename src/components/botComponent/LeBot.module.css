@@ -1,0 +1,13 @@
+/* CSS du bot tout entier */
+.divBotWidget {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  width: 400px;
+  height: 470px;
+  border-radius: 5px;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgb(158, 158, 158);
+  /* Ajouté pour activer le scroll vertical */
+  overflow-y: auto; 
+}
