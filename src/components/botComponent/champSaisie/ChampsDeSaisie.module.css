@@ -1,0 +1,40 @@
+
+
+.divZoneSaisieBot button:hover {
+    background-color: #379e5e;
+  }
+
+  /* Css du div general */
+  .divZoneSaisieBot {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px;
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid rgb(158, 158, 158);
+  }
+/* css div zone de text */
+.divZoneSaisieBot textarea {
+    border: 1px solid rgb(158, 158, 158);
+    border-radius: 15px;
+    padding-left: 10px;
+    padding: 5px;
+    font-size: 16px;
+    height: 40px;
+    width: 100%;
+  }
+  /* css boutton */
+  .divZoneSaisieBot button {
+    background-color: #268249;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 5px;
+    padding-left: 10px;
+    height: 40px;
+    width: 80px;
+  }
+  
