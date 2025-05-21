@@ -10,7 +10,7 @@ export default function ChatBubbleUser({ message }) {
         {/* Avatar utilisateur */}
         <div className="ml-4 -mt-8">
           <img
-            src="/avatar.png"
+            src="/image/avatar.png"
             alt="Utilisateur"
             className="w-16 h-16"
           />
