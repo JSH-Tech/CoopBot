@@ -1,29 +1,29 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Button from '@/components/Button';
-import ChatHeader from '@/components/ChatHeader';
-import ChatInput from '@/components/ChatInput';
-import ChatBubbleUser from '@/components/ChatBubbleUser';
-import ChatBubbleBot from '@/components/ChatBubbleBot';
-import SearchField from '@/components/SearchField';
-import IconBotLogo from '@/components/IconBotLogo';
-import LaCiteLogo from '@/components/LaCiteLogo';
+import { useState } from "react";
+import Button from "@/components/Button";
+import ChatHeader from "@/components/ChatHeader";
+import ChatInput from "@/components/ChatInput";
+import ChatBubbleUser from "@/components/ChatBubbleUser";
+import ChatBubbleBot from "@/components/ChatBubbleBot";
+import SearchField from "@/components/SearchField";
+import IconBotLogo from "@/components/IconBotLogo";
+import LaCiteLogo from "@/components/LaCiteLogo";
 
-import QuestionResponseBar from '@/components/QuestionResponseBar';
+import QuestionResponseBar from "@/components/QuestionResponseBar";
 
 export default function ChatTestPage() {
-  const [message, setMessage] = useState('');
-  const [search, setSearch] = useState('');
+  const [message, setMessage] = useState("");
+  const [search, setSearch] = useState("");
   const [messages, setMessages] = useState([
-    { from: 'user', text: 'Allo !' },
-    { from: 'bot', text: 'Allo !' },
+    { from: "user", text: "Allo !" },
+    { from: "bot", text: "Allo !" },
   ]);
 
   const handleSend = () => {
     if (message.trim()) {
-      setMessages([...messages, { from: 'user', text: message }]);
-      setMessage('');
+      setMessages([...messages, { from: "user", text: message }]);
+      setMessage("");
     }
   };
 
@@ -49,11 +49,11 @@ export default function ChatTestPage() {
       {/* Discussions */}
       <div className="space-y-2">
         {messages.map((msg, i) =>
-          msg.from === 'user' ? (
+          msg.from === "user" ? (
             <ChatBubbleUser key={i} message={msg.text} />
           ) : (
             <ChatBubbleBot key={i} message={msg.text} />
-          )
+          ),
         )}
       </div>
 
@@ -63,16 +63,14 @@ export default function ChatTestPage() {
         onChange={(e) => setMessage(e.target.value)}
         onSend={handleSend}
       />
+      <QuestionResponseBar
+        question="Question ?"
+        onDetailsClick={() => console.log("Voir les détails")}
+      />
 
-
-     <QuestionResponseBar
-    question="Question ?"
-    onDetailsClick={() => console.log("Voir les détails")}
-   />
-
-    <div className="relative min-h-screen bg-white">
-      <LaCiteLogo />
-    </div>
+      <div className="relative min-h-screen bg-white">
+        <LaCiteLogo />
+      </div>
 
       {/* Recherche */}
       <SearchField value={search} onChange={(e) => setSearch(e.target.value)} />
