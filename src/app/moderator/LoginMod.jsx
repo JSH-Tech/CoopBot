@@ -1,17 +1,11 @@
 "use client";
 import { useState } from "react";
-import LaCiteLogo from "@/components/LaCiteLogo";
 import Button from "@/components/Button";
 
 export default function LoginMod() {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-white relative">
-      <LaCiteLogo />
-
-      <h1 className="text-2xl font-semibold mb-6 mt-4">FAQ</h1>
-
       <div className="bg-white border rounded-xl shadow p-10 w-full max-w-lg">
         <h2 className="text-xl font-semibold text-center mb-6">Connexion</h2>
 
@@ -78,6 +72,5 @@ export default function LoginMod() {
           </div>
         </form>
       </div>
-    </div>
   );
 }
