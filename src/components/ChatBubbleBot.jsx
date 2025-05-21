@@ -5,7 +5,7 @@ export default function ChatBubbleBot({ message }) {
         {/* Avatar du bot */}
         <div className="-mt-2 mr-4">
           <img
-            src="/bot.jpg"
+            src="/image/bot.jpg"
             alt="Chatbot"
             className="w-16 h-16 rounded-full object-cover"
           />

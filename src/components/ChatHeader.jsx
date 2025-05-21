@@ -9,7 +9,7 @@ export default function ChatHeader() {
       {/* Zone verte avec image */}
       <div className="bg-green-700 w-14 h-full">
         <img
-          src="/cite.png"
+          src="/image/cite.png"
           alt="Icone Chatbot"
           className="w-full h-full object-cover"
         />

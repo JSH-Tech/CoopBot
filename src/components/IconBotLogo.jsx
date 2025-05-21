@@ -6,7 +6,7 @@ export default function IconBotLogo() {
     >
       <span className="text-white text-xl font-medium">ChatBot LaCite</span>
       <img
-        src="/bot.jpg"
+        src="/image/bot.jpg"
         alt="Bot Logo"
         className="w-17 h-17 rounded-full object-cove"
       />
