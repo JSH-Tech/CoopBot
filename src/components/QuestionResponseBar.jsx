@@ -1,18 +1,20 @@
-export default function QuestionResponseBar({ question, onDetailsClick }) {
+import Link from "next/link";
+
+export default function QuestionResponseBar({ question, index }) {
   return (
-    <div className="w-full max-w-2xl h-14 border border-gray-300 rounded-lg flex overflow-hidden bg-white">
-      {/* Zone texte  */}
-      <div className="flex items-center px-6 flex-grow">
+    <div className="flex items-center justify-center w-full max-w-2xl h-12 border border-gray-300 rounded-2xl overflow-hidden bg-white">
+      {/* Zone affichage de la question */}
+      <div className="flex items-center px-4 flex-grow">
         <span className="text-lg text-black">{question}</span>
       </div>
 
-      {/* Bouton Details*/}
-      <button
-        onClick={onDetailsClick}
-        className="h-full px-6 bg-green-700 text-white rounded-r-lg hover:bg-green-800 transition"
+      {/* Lien vers les details*/}
+      <Link
+        href={`/questions-list/${index}`}
+        className="flex items-center h-full px-4 bg-green-600 text-white rounded-2xl hover:bg-green-700 transition"
       >
         Details
-      </button>
+      </Link>
     </div>
   );
 }
