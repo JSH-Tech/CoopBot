@@ -8,7 +8,7 @@ export default function IconBotLogo() {
       <img
         src="/image/bot.jpg"
         alt="Bot Logo"
-        className="w-17 h-17 rounded-full object-cove"
+        className="w-16 h-14 rounded-full object-cove"
       />
     </div>
   );

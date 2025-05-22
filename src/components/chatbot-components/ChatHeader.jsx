@@ -1,8 +1,8 @@
 export default function ChatHeader() {
   return (
-    <div className="flex w-full max-w-md h-14 border rounded overflow-hidden shadow">
+    <div className="flex w-full h-14 border border-gray-300 rounded overflow-hidden shadow">
       {/* Texte à gauche */}
-      <div className="flex items-center px-4 text-xl font-medium text-black flex-1">
+      <div className="flex items-center px-4 text-xl font-medium flex-1">
         Chat Bot
       </div>
 

@@ -1,6 +1,6 @@
 export default function ChatInput({ value, onChange, onSend }) {
   return (
-    <div className="w-full max-w-md h-16 border border-gray-300 rounded-lg px-3 py-1.5 flex items-center justify-between bg-white">
+    <div className="w-full h-16 border border-gray-300 rounded px-3 py-1.5 flex items-center justify-between bg-white">
       {/* Champ de texte */}
       <div className="flex items-center bg-white border border-gray-300 rounded-full px-5 py-1.5 mr-2 h-10 max-w-[350px] w-full">
         <input
@@ -15,7 +15,7 @@ export default function ChatInput({ value, onChange, onSend }) {
       {/* Bouton vert rond */}
       <button
         onClick={onSend}
-        className="w-15 h-10 bg-green-700 text-white rounded-full flex items-center justify-center text-lg hover:bg-green-800"
+        className="w-15 h-10 bg-green-700 text-white rounded-full flex items-center justify-center text-lg hover:bg-green-800 hover:cursor-pointer"
       >
         →
       </button>
