@@ -3,7 +3,6 @@ import { useState } from "react";
 import Button from "@/components/Button";
 import Link from "next/link";
 
-
 export default function LoginModerator() {
   const [showPassword, setShowPassword] = useState(false);
 
@@ -71,10 +70,9 @@ export default function LoginModerator() {
 
         {/* Bouton Connexion */}
         <div className="flex justify-end">
-
           {/* !!!A BUT DE TEST lien pour questions-list, il sera retirer apres  */}
           <Link href="/questions-list">
-            <Button type="success">Connexion</Button>
+            <Button color="success">Connexion</Button>
           </Link>
         </div>
       </form>

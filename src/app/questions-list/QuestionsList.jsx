@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import QuestionResponseBar from "@/components/QuestionResponseBar";
+import QuestionResponseBar from "@/components/moderator/QuestionResponseBar";
 import Link from "next/link";
 
 const QuestionsList = () => {
@@ -27,7 +27,9 @@ const QuestionsList = () => {
           }}
         >
           <span>Ajouter</span>
-          <span className="flex justify-center items-center text-2xl h-[2rem] w-[2rem] rounded-full bg-green-600 text-white">+</span>
+          <span className="flex justify-center items-center text-2xl h-[2rem] w-[2rem] rounded-full bg-green-600 text-white">
+            +
+          </span>
         </Link>
       </div>
       <div className="flex flex-col gap-4">
