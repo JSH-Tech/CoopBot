@@ -1,4 +1,7 @@
-export default function Button({ children, type = "default", ...props }) {
+import Link from "next/link";
+
+
+export default function Button({ children, type = "default"}) {
   const colors = {
     default: "bg-gray-400",
     success: "bg-green-700",
@@ -9,7 +12,6 @@ export default function Button({ children, type = "default", ...props }) {
   return (
     <button
       className={`text-white py-1 px-4 rounded-full ${colors[type]} hover:opacity-90`}
-      {...props}
     >
       {children}
     </button>
