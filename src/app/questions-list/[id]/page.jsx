@@ -60,7 +60,7 @@ export default function DetailsQuestionPage() {
       </Link>
 
       <h2 className="text-2xl font-semibold">FAQ - Détails Question</h2>
-      <h3 className="text-lg font-medium">Question {id}</h3>
+      <h3 className="text-lg font-medium"> Question {parseInt(id, 10) + 1}</h3>
 
       <div className="100 p-6 rounded-lg max-w-md text-center shadow w-full">
         {isEditing ? (
@@ -77,18 +77,30 @@ export default function DetailsQuestionPage() {
       <div className="flex flex-wrap justify-center items-center gap-4 mt-6">
         {isEditing && (
           <>
-            <button onClick={handleCancel} className="bg-gray-400 text-white px-4 py-2 rounded">
+            <button
+              onClick={handleCancel}
+              className="bg-gray-400 text-white px-4 py-2 rounded"
+            >
               Annuler
             </button>
-            <button onClick={handleSave} disabled={!hasChanged} className="bg-green-600 text-white px-4 py-2 rounded disabled:opacity-50">
+            <button
+              onClick={handleSave}
+              disabled={!hasChanged}
+              className="bg-green-600 text-white px-4 py-2 rounded disabled:opacity-50"
+            >
               Enregistrer
             </button>
           </>
         )}
         {!isEditing && (
           <>
-            <button className="bg-red-600 text-white px-4 py-2 rounded">Supprimer</button>
-            <button onClick={handleEdit} className="bg-blue-600 text-white px-4 py-2 rounded">
+            <button className="bg-red-600 text-white px-4 py-2 rounded">
+              Supprimer
+            </button>
+            <button
+              onClick={handleEdit}
+              className="bg-blue-600 text-white px-4 py-2 rounded"
+            >
               Modifier
             </button>
           </>
