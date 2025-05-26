@@ -1,17 +1,19 @@
 export default function ChatBubbleBot({ message }) {
   return (
-      <div className="flex justify-between gap-2 w-full border border-gray-300 rounded-2xl p-2 max-w-xs">
+    <div className="flex justify-start w-full px-2">
+      <div className="flex items-start gap-2 bg-gray-100 border border-gray-300 rounded-2xl p-3 max-w-[80%] overflow-hidden">
         {/* Avatar du bot */}
-          <img
-            src="/image/bot.jpg"
-            alt="Chatbot"
-            className="w-12 h-12 rounded-full object-cover"
-          />
+        <img
+          src="/image/bot.jpg"
+          alt="Chatbot"
+          className="w-10 h-10 rounded-full object-cover shrink-0"
+        />
 
-        {/* Bulle de message du bot */}
-        <div className="flex justify-center items-center w-full p-1 rounded-full">
-          <div className="text-md text-center">{message}</div>
+        {/* Message du bot */}
+        <div className="text-md whitespace-pre-wrap break-words w-full overflow-hidden">
+          {typeof message === "string" ? message : <>{message}</>}
         </div>
       </div>
+    </div>
   );
 }

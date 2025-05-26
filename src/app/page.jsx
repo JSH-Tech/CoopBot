@@ -1,3 +1,4 @@
+import Dashboard from "@/components/dashboard/Dashboard";
 import Link from "next/link";
 
 export default function Home() {
@@ -10,6 +11,7 @@ export default function Home() {
       <Link href="/login-moderator" className="bg-green-500 p-4 rounded-2xl">
         Lien de test pour aller a moderateur
       </Link>
+      <Dashboard />
     </div>
   );
 }

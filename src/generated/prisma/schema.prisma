@@ -42,7 +42,7 @@ model RepertoireFAQ {
   id            Int          @id @default(autoincrement())
   question      String
   reponse       String
-  categorie     String
+  categorie     String //
   moderateur_id Int
   type_reponse  type_reponse
 
