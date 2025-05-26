@@ -1,0 +1,241 @@
+version: "3.1"
+
+rules:
+  - rule: Dire au revoir quand l'utilisateur dit au revoir
+    steps:
+      - intent: au_revoir
+      - action: utter_au_revoir
+
+  - rule: Répondre "Je suis un bot" quand on défie le bot
+    steps:
+      - intent: defier_bot
+      - action: utter_je_suis_un_bot
+
+  - rule: Répondre à saluer
+    steps:
+    - intent: saluer
+    - action: utter_saluer
+
+  - rule: "Répondre à la question : faq_conditions_retrait"
+    steps:
+    - intent: faq_conditions_retrait
+    - action: utter_faq_conditions_retrait
+
+  - rule: "Répondre à la question : faq_postuler"
+    steps:
+    - intent: faq_postuler
+    - action: utter_faq_postuler
+
+  - rule: "Répondre à la question : faq_jumelage"
+    steps:
+    - intent: faq_jumelage
+    - action: utter_faq_jumelage
+
+  - rule: "Répondre à la question : faq_retrait_consequences"
+    steps:
+    - intent: faq_retrait_consequences
+    - action: utter_faq_retrait_consequences
+
+  - rule: "Répondre à la question : faq_conditions_admission"
+    steps:
+    - intent: faq_conditions_admission
+    - action: utter_faq_conditions_admission
+
+  - rule: "Répondre à la question : faq_experience_passee"
+    steps:
+    - intent: faq_experience_passee
+    - action: utter_faq_experience_passee
+
+  - rule: "Répondre à la question : faq_conditions_generales"
+    steps:
+    - intent: faq_conditions_generales
+    - action: utter_faq_conditions_generales
+
+  - rule: "Répondre à la question : faq_garantie_placement"
+    steps:
+    - intent: faq_garantie_placement
+    - action: utter_faq_garantie_placement
+
+  - rule: "Répondre à la question : faq_anglais"
+    steps:
+    - intent: faq_anglais
+    - action: utter_faq_anglais
+
+  - rule: "Répondre à la question : faq_conseillere"
+    steps:
+    - intent: faq_conseillere
+    - action: utter_faq_conseillere
+
+  - rule: "Répondre à la question : faq_bureaux"
+    steps:
+    - intent: faq_bureaux
+    - action: utter_faq_bureaux
+
+  - rule: "Répondre à la question : faq_apres_atelier"
+    steps:
+    - intent: faq_apres_atelier
+    - action: utter_faq_apres_atelier
+
+  - rule: "Répondre à la question : faq_date_stage"
+    steps:
+    - intent: faq_date_stage
+    - action: utter_faq_date_stage
+
+  - rule: "Répondre à la question : faq_lieux_stage"
+    steps:
+    - intent: faq_lieux_stage
+    - action: utter_faq_lieux_stage
+
+  - rule: "Répondre à la question : faq_periode_stage"
+    steps:
+    - intent: faq_periode_stage
+    - action: utter_faq_periode_stage
+
+  - rule: "Répondre à la question : faq_atelier_echeance"
+    steps:
+    - intent: faq_atelier_echeance
+    - action: utter_faq_atelier_echeance
+
+  - rule: "Répondre à la question : faq_validation_atelier"
+    steps:
+    - intent: faq_validation_atelier
+    - action: utter_faq_validation_atelier
+
+  - rule: "Répondre à la question : faq_pigeonnier_cv"
+    steps:
+    - intent: faq_pigeonnier_cv
+    - action: utter_faq_pigeonnier_cv
+
+  - rule: "Répondre à la question : faq_depot_cv"
+    steps:
+    - intent: faq_depot_cv
+    - action: utter_faq_depot_cv
+
+  - rule: "Répondre à la question : faq_pigeonnier_vide"
+    steps:
+    - intent: faq_pigeonnier_vide
+    - action: utter_faq_pigeonnier_vide
+
+  - rule: "Répondre à la question : faq_retard_correction_cv"
+    steps:
+    - intent: faq_retard_correction_cv
+    - action: utter_faq_retard_correction_cv
+
+  - rule: "Répondre à la question : faq_cherche_qui"
+    steps:
+    - intent: faq_cherche_qui
+    - action: utter_faq_cherche_qui
+
+  - rule: "Répondre à la question : faq_stage_ottawa"
+    steps:
+    - intent: faq_stage_ottawa
+    - action: utter_faq_stage_ottawa
+
+  - rule: "Répondre à la question : faq_stage_college"
+    steps:
+    - intent: faq_stage_college
+    - action: utter_faq_stage_college
+
+  - rule: "Répondre à la question : faq_stage_remunere"
+    steps:
+    - intent: faq_stage_remunere
+    - action: utter_faq_stage_remunere
+
+  - rule: "Répondre à la question : faq_aucun_contact_employeur"
+    steps:
+    - intent: faq_aucun_contact_employeur
+    - action: utter_faq_aucun_contact_employeur
+
+  - rule: "Répondre à la question : faq_nombre_contacts"
+    steps:
+    - intent: faq_nombre_contacts
+    - action: utter_faq_nombre_contacts
+
+  - rule: "Répondre à la question : faq_stage_etranger"
+    steps:
+    - intent: faq_stage_etranger
+    - action: utter_faq_stage_etranger
+
+  - rule: "Répondre à la question : faq_emploi_compte"
+    steps:
+    - intent: faq_emploi_compte
+    - action: utter_faq_emploi_compte
+
+  - rule: "Répondre à la question : faq_duree_stage"
+    steps:
+    - intent: faq_duree_stage
+    - action: utter_faq_duree_stage
+
+  - rule: "Répondre à la question : faq_propre_offre"
+    steps:
+    - intent: faq_propre_offre
+    - action: utter_faq_propre_offre
+
+  - rule: "Répondre à la question : faq_aucun_affichage"
+    steps:
+    - intent: faq_aucun_affichage
+    - action: utter_faq_aucun_affichage
+
+  - rule: "Répondre à la question : faq_commission"
+    steps:
+    - intent: faq_commission
+    - action: utter_faq_commission
+
+  - rule: "Répondre à la question : faq_recherche_post_acceptation"
+    steps:
+    - intent: faq_recherche_post_acceptation
+    - action: utter_faq_recherche_post_acceptation
+
+  - rule: "Répondre à la question : faq_sequence"
+    steps:
+    - intent: faq_sequence
+    - action: utter_faq_sequence
+
+  - rule: "Répondre à la question : faq_voyage_during_stage"
+    steps:
+    - intent: faq_voyage_during_stage
+    - action: utter_faq_voyage_during_stage
+
+  # - rule: "Répondre à la question : faq_frais_paiement"
+  #   steps:
+  #   - intent: faq_frais_paiement
+  #   - action: utter_faq_frais_paiement
+
+  # - rule: "Répondre à la question : faq_frais_verification"
+  #   steps:
+  #   - intent: faq_frais_verification
+  #   - action: utter_faq_frais_verification
+
+  # - rule: "Répondre à la question : faq_internationaux"
+  #   steps:
+  #   - intent: faq_internationaux
+  #   - action: utter_faq_internationaux
+
+  # - rule: "Répondre à la question : faq_permis_stage"
+  #   steps:
+  #   - intent: faq_permis_stage
+  #   - action: utter_faq_permis_stage
+
+  - rule: Répondre à un remerciement
+    steps:
+    - intent: remercier
+    - action: utter_remercier
+  - rule: Rediriger vers un contact humain
+    steps:
+    - intent: redirection_service
+    - action: utter_contacter_service_placement
+
+  - rule: Gérer les questions incomprises
+    steps:
+    - intent: incompris
+    - action: utter_pas_compris
+
+  - rule: Fallback automatique
+    steps:
+    - intent: nlu_fallback
+    - action: utter_pas_compris
+    
+  - rule: Répondre dynamiquement à une question
+    steps:
+    - intent: faq_dynamique
+    - action: action_repondre_faq

@@ -1,84 +1,120 @@
 "use client";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import LaCiteLogo from "@/components/LaCiteLogo"; // Import du logo
+import LaCiteLogo from "@/components/LaCiteLogo";
 
 export default function DetailsQuestionPage() {
   const { id } = useParams();
+  const router = useRouter();
 
-  const [question, setQuestion] = useState("");
-  const [editedQuestion, setEditedQuestion] = useState("");
+  const [faq, setFaq] = useState(null);
+  const [loading, setLoading] = useState(true);
   const [isEditing, setIsEditing] = useState(false);
+  const [edited, setEdited] = useState({ question: "", reponse: "" });
   const [hasChanged, setHasChanged] = useState(false);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    const questionsData = {
-      1: "Quel est le but de ce projet ?",
-      2: "Comment fonctionne le chat ?",
-      3: "Comment ajouter une question ?",
-      4: "Puis-je modifier une réponse ?",
-    };
+    if (!id) return;
 
-    if (id && questionsData[id]) {
-      setQuestion(questionsData[id]);
-      setEditedQuestion(questionsData[id]);
-    } else {
-      setQuestion("Question non trouvée.");
-    }
+    fetch(`/api/faq/${id}`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.error) setError(data.error);
+        else {
+          setFaq(data);
+          setEdited({ question: data.question, reponse: data.reponse });
+        }
+      })
+      .catch(() => setError("Erreur serveur"))
+      .finally(() => setLoading(false));
   }, [id]);
 
-  const handleEdit = () => setIsEditing(true);
-
-  const handleCancel = () => {
-    setEditedQuestion(question);
-    setIsEditing(false);
-    setHasChanged(false);
-  };
-
-  const handleSave = () => {
-    setQuestion(editedQuestion);
-    setIsEditing(false);
-    setHasChanged(false);
-  };
-
   const handleChange = (e) => {
-    setEditedQuestion(e.target.value);
-    setHasChanged(e.target.value !== question);
+    const { name, value } = e.target;
+    setEdited((prev) => ({ ...prev, [name]: value }));
+    setHasChanged(true);
   };
+
+  const handleSave = async () => {
+    try {
+      const res = await fetch(`/api/faq/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(edited),
+      });
+
+      if (res.ok) {
+        setIsEditing(false);
+        setHasChanged(false);
+        const updated = await res.json();
+        setFaq(updated);
+        setEdited({ question: updated.question, reponse: updated.reponse });
+      }
+    } catch (err) {
+      alert("Erreur lors de la sauvegarde.");
+    }
+  };
+
+  const handleDelete = async () => {
+    if (!confirm("Confirmer la suppression ?")) return;
+    try {
+      await fetch(`/api/faq/${id}`, { method: "DELETE" });
+      router.push("/questions-list");
+    } catch {
+      alert("Erreur lors de la suppression.");
+    }
+  };
+
+  if (loading) return <p className="text-center">Chargement...</p>;
+  if (error) return <p className="text-center text-red-500">❌ {error}</p>;
 
   return (
     <div className="min-h-screen flex flex-col items-center p-8 space-y-6 bg-white">
-      {/* Logo en haut à gauche */}
       <div className="self-start">
         <LaCiteLogo />
       </div>
 
-      {/* Lien retour */}
       <Link href="/questions-list" className="self-start text-blue-600">
         ← Retour à la liste
       </Link>
 
-      <h2 className="text-2xl font-semibold">FAQ - Détails Question</h2>
-      <h3 className="text-lg font-medium"> Question {parseInt(id, 10) + 1}</h3>
+      <h2 className="text-2xl font-semibold">FAQ - Détails de la question</h2>
 
-      <div className="100 p-6 rounded-lg max-w-md text-center shadow w-full">
+      <div className="w-full max-w-xl p-6 rounded-lg shadow bg-gray-50 space-y-4">
         {isEditing ? (
-          <textarea
-            className="w-full p-2 rounded border"
-            value={editedQuestion}
-            onChange={handleChange}
-          />
+          <>
+            <textarea
+              name="question"
+              value={edited.question}
+              onChange={handleChange}
+              className="w-full p-2 border rounded resize-y"
+            />
+            <textarea
+              name="reponse"
+              value={edited.reponse}
+              onChange={handleChange}
+              className="w-full p-2 border rounded resize-y"
+            />
+          </>
         ) : (
-          <p>{question}</p>
+          <>
+            <p><strong>Question :</strong> {faq.question}</p>
+            <p><strong>Réponse :</strong> {faq.reponse}</p>
+          </>
         )}
       </div>
 
-      <div className="flex flex-wrap justify-center items-center gap-4 mt-6">
-        {isEditing && (
+      <div className="flex gap-4 mt-4">
+        {isEditing ? (
           <>
             <button
-              onClick={handleCancel}
+              onClick={() => {
+                setIsEditing(false);
+                setEdited({ question: faq.question, reponse: faq.reponse });
+                setHasChanged(false);
+              }}
               className="bg-gray-400 text-white px-4 py-2 rounded"
             >
               Annuler
@@ -91,15 +127,17 @@ export default function DetailsQuestionPage() {
               Enregistrer
             </button>
           </>
-        )}
-        {!isEditing && (
+        ) : (
           <>
-            <button className="bg-red-600 text-white px-4 py-2 rounded">
+            <button
+              onClick={handleDelete}
+              className="bg-red-600 text-white px-4 py-2 rounded hover:cursor-pointer hover:opacity-50"
+            >
               Supprimer
             </button>
             <button
-              onClick={handleEdit}
-              className="bg-blue-600 text-white px-4 py-2 rounded"
+              onClick={() => setIsEditing(true)}
+              className="bg-blue-600 text-white px-4 py-2 rounded hover:cursor-pointer hover:opacity-50"
             >
               Modifier
             </button>

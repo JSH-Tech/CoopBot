@@ -1,0 +1,176 @@
+version: "3.1"
+
+intents:
+- saluer
+- au_revoir
+- affirmer
+- nier
+- humeur_bonne
+- humeur_mauvaise
+- defier_bot
+- faq_conditions_retrait
+- faq_postuler
+- faq_jumelage
+- faq_retrait_consequences
+- faq_conditions_admission
+- faq_experience_passee
+- faq_conditions_generales
+- faq_garantie_placement
+- faq_anglais
+- faq_conseillere
+- faq_bureaux
+- faq_apres_atelier
+- faq_date_stage
+- faq_lieux_stage
+- faq_periode_stage
+- faq_atelier_echeance
+- faq_validation_atelier
+- faq_pigeonnier_cv
+- faq_depot_cv
+- faq_pigeonnier_vide
+- faq_retard_correction_cv
+- faq_cherche_qui
+- faq_stage_ottawa
+- faq_stage_college
+- faq_stage_remunere
+- faq_aucun_contact_employeur
+- faq_nombre_contacts
+- faq_stage_etranger
+- faq_emploi_compte
+- faq_duree_stage
+- faq_propre_offre
+- faq_aucun_affichage
+- faq_commission
+- faq_recherche_post_acceptation
+- faq_sequence
+- faq_voyage_during_stage
+- faq_frais_paiement
+- faq_frais_verification
+- faq_internationaux
+- faq_permis_stage
+- redirection_service
+- incompris
+- faq_dynamique
+
+responses:
+  utter_saluer:
+  - text: "Bonjour ! Comment puis-je vous aider ?"
+
+  utter_remonter_moral:
+  - text: "Voici quelque chose pour te remonter le moral :"
+    image: "https://i.imgur.com/nGF1K8f.jpg"
+
+  utter_cela_aide:
+  - text: "J’espère que cela t’aide un peu."
+
+  utter_heureux:
+  - text: "Génial, continue comme ça !"
+
+  utter_au_revoir:
+  - text: "Au revoir ! Passe une bonne journée."
+
+  utter_je_suis_un_bot:
+  - text: "Je suis un bot, conçu pour t’aider avec le COOP."
+  utter_faq_conditions_retrait:
+  - text: "Comme pour les cours ordinaires, le retrait du mode COOP est soumis à des dates limites. Si tu te retires à l’intérieur des 10 jours ouvrables, tu seras remboursé pour la session en cours. Il est possible de consulter les dates limites ici : (https://www.collegelacite.ca/dates-importantes-coop)."
+  utter_faq_postuler:
+  - text: "Pour postuler au mode COOP, tu dois remplir le formulaire d’inscription sur la plateforme La Cité Emplois au moins 2 trimestres avant le placement."
+  utter_faq_jumelage:
+  - text: "Non. Tu es responsable de trouver ton propre placement, mais tu es appuyé par notre service."
+  utter_faq_retrait_consequences:
+  - text: "Tu seras transféré dans ton programme d’étude régulier sans mention COOP et pourra diplômer lorsque tu auras complété les exigences nécessaires."
+  utter_faq_conditions_admission:
+  - text: "Non, le fait de retirer un cours et de le remplacer par une note obtenue lors d’une reconnaissance des acquis n’affecte pas les conditions d’admissions. "
+  utter_faq_experience_passee:
+  - text: "Malheureusement, non, il faut acquérir l’expérience au trimestre identifié dans le cheminement scolaire."
+  utter_faq_conditions_generales:
+  - text: "Tous les étudiants COOP doivent adhérer aux conditions générales établies pour profiter pleinement du programme coopératif. Consulte-les ici :(https://www.collegelacite.ca/conditions-generales-coop)."
+  utter_faq_garantie_placement:
+  - text: "Non. Le processus COOP est compétitif et très similaire à un processus d’embauche régulier."
+  utter_faq_anglais:
+  - text: "Si ton niveau d’anglais est débutant, il faut d’abord investir du temps, et ce dès maintenant pour développer ton anglais d’ici ton placement COOP. À part de tes cours d’anglais dans ton programme, il te faut trouver des moyens de pratiquer. Plus tu développes tes compétences en anglais avant ton COOP, moins tu seras limité dans les offres de postes. Tu peux noter dans ton CV que tu as un niveau anglais intermédiaire si tu es en mesure de tenir une entrevue uniquement en anglais pendant au moins 30 minutes. Pour pratiquer, visite La Cité emplois dans la colonne de gauche il y a une boîte à outils. Tu trouveras un document avec des trucs pour pratiquer ton anglais."
+  utter_faq_conseillere:
+  - text: "Tu peux consulter la trousse d’accueil qui contient les informations ou voir l’information dans l’atelier eCité."
+  utter_faq_bureaux:
+  - text: "Nos bureaux sont présentement situés au B1015 et au C1080. Pour prendre un rendez-vous avec ta conseillère, il est préférable de communiquer directement avec elle, car elle n’est pas toujours présente au campus."
+  utter_faq_apres_atelier:
+  - text: "Une fois l’atelier de préparation terminée tu as en main les outils en mains pour débuter ta recherche : un bon cv, lettre de présentation, stratégie de recherche de placement, faire une bonne entrevue d’embauche et les comportements professionnels en milieu de travail. Tu peux commencer à faire de la recherche auprès d’organisations qui t’intéressent pour faire ton placement COOP. Une session avant ton placement COOP, nous avons toujours une période de blitz avec des affichages ou tu dois postuler sur les différentes offres."
+  utter_faq_date_stage:
+  - text: "Tu peux te brancher sur La Cité Emplois – sous COOP, pour consulter ton tableau de bord et voir ton cheminement COOP. Tu peux aussi consulter le site web suivant :(https://www.collegelacite.ca/informations-pour-etudiants#Sequence-etude-travail)."
+  utter_faq_lieux_stage:
+  - text: "Il est possible d’effectuer la recherche sur La Cité Emplois – il y a des offres exclusives pour toi. Il est également possible de faire tes propres recherches en ligne sur les sites des organisations, et d’autres sites de recherche d’emploi."
+  utter_faq_periode_stage:
+  - text: "Non, tu dois respecter ton cheminement établi pour tes placements COOP."
+  utter_faq_atelier_echeance:
+  - text: "Tu seras retiré du mode coopératif et transféré dans ton programme d’étude régulier. "
+  utter_faq_validation_atelier:
+  - text: "L’atelier est considéré comme validé lorsque les six modules sont complétés, peu importe les notes obtenues."
+  utter_faq_pigeonnier_cv:
+  - text: "Oui. La conseillère vérifie le CV deux fois."
+  utter_faq_depot_cv:
+  - text: "Le pigeonnier deviendra disponible lorsque les tâches préalables auront été accomplies (consultation du contenu et liste de vérification)."
+  utter_faq_pigeonnier_vide:
+  - text: "Oui, pour libérer le pigeonnier, il faut suivre les étapes et consulter tout le contenu du module."
+  utter_faq_retard_correction_cv:
+  - text: "Bien que le personnel fait de son mieux pour tout revoir le plus rapidement possible (48 h ouvrables), il est possible que le délai de correction se prolonge lorsque nous avons plusieurs activités (ex. Foire de l’emploi). Le délai ne dépassera pas 2 semaines, à moins que la soumission aille lieu avant la fermeture du collège pour le temps des fêtes."
+  utter_faq_cherche_qui:
+  - text: "C’est principalement l’étudiant.e qui fait les recherches. Nous fournissons les outils pour planifier et préparer la recherche de placement COOP (l’atelier). L’équipe COOP fait de nombreux contacts avec des employeurs durant l’année et organise des événements pour aider l’étudiant.e à faire des rencontres avec des entreprises. L’équipe COOP cherche des postes COOP et des employeurs potentiels qui sont affichés dans la plateforme La Cité emplois qui sont exclusivement disponible pour les étudiant.e.s COOP. L’étudiant doit chercher dans La Cité Emplois ainsi qu’à l’extérieur du collège pour un placement rémunéré."
+  utter_faq_stage_ottawa:
+  - text: "Oui, il est possible de faire un placement COOP à l’extérieur d’Ottawa, voir n’importe où au Canada, mais le placement doit être approuvé par la conseillère au préalable."
+  utter_faq_stage_college:
+  - text: "Oui, cela est possible dans certains secteurs."
+  utter_faq_stage_remunere:
+  - text: "Un placement COOP doit absolument être rémunéré pour être accepté. Le salaire varie selon les employeurs, mais doit être au moins le salaire minimum."
+  utter_faq_aucun_contact_employeur:
+  - text: "Oui, si tu n’es pas retenu pour une entrevue, l’employeur n’a pas d’obligation de communiquer avec toi pour t’en aviser."
+  utter_faq_nombre_contacts:
+  - text: "Pour avoir du succès dans ta recherche COOP, il faut d’abord que tu utilises les bons outils. Il te faudra une 20e de contacts pour obtenir 2-3 entrevues pour avoir une offre COOP potentielle."
+  utter_faq_stage_etranger:
+  - text: "Oui, cela peut être possible, cependant il faut que cela soit bien communiqué au préalable pour assurer certains suivis supplémentaires."
+  utter_faq_emploi_compte:
+  - text: "Oui, cela est possible si l’emploi est à temps plein et répond aux exigences du programme. Il faut faire approuver au préalable le poste par ta conseillère."
+  utter_faq_duree_stage:
+  - text: "La durée minimale d’un stage COOP doit être de 420 heures afin d’être reconnu."
+  utter_faq_propre_offre:
+  - text: "Aller remplir le formulaire « Déclarer un placement COOP » dans La Cité Emplois en remplissant les champs obligatoires – attention le fait de remplir le formulaire ne confirme pas que ton placement est accepté. Ta conseillère communiquera avec toi pour valider le tout."
+  utter_faq_aucun_affichage:
+  - text: "Oui, cela peut être normal si tu n’as pas complété ton atelier de préparation au placement COOP, les affichages sont bloqués."
+  utter_faq_commission:
+  - text: "Les étudiant.e.s COOP ne peuvent pas accepter un poste qui rémunère strictement à commission. Les étudiant.e.s doivent recevoir un salaire approprié, qui est au moins le salaire minimum."
+  utter_faq_recherche_post_acceptation:
+  - text: "Non. Lorsque tu as accepté un poste COOP, tu dois arrêter ta recherche."
+  utter_faq_sequence:
+  - text: "Oui, cependant nous pouvons permettre des exceptions pour des raisons exceptionnelles qui doivent être validées au préalable."
+  utter_faq_voyage_during_stage:
+  - text: "Pour qu’un placement COOP soit réussi, tu dois faire un minimum de 420 heures pendant la période identifiée au cheminement scolaire. Si le voyage que tu as prévu t’empêche, d’atteindre les heures, le COOP ne t’es pas recommandé."
+  # utter_faq_frais_paiement:
+  # - text: "Si tu étais inscrit au mode coopératif directement lors de ton admission au collège, les frais accessoires t’ont été facturés à ce moment-là et tu les as déjà payés. Si tu t’es inscrit via notre formulaire d’inscription, le bureau des admissions te facturera les frais et tu dois les payer sur ton portail étudiant."
+  # utter_faq_frais_verification:
+  # - text: "Lorsque le bureau des admissions appliquera les frais COOP, tu pourras voir le solde à payer sur la page d’accueil de ton portail étudiant. Tu peux vérifier les détails dans ton état financier en te branchant à ton portail, sous APPS, Dossier étudiant, libre-service, finances, interrogation comptes ou tu peux consulter l’onglet activité et frais exigibles. En cas de doute, tu peux consulter le bureau des admissions."
+  # utter_faq_internationaux:
+  # - text: "Oui, absolument. Beaucoup l’ont déjà fait. Cependant, tu verras que beaucoup de postes au gouvernement provincial et fédéral ne sont pas accessibles aux étudiants internationaux. La raison est qu’un poste étudiant demande déjà un processus d’évaluation de la sécurité et seuls les processus pour les résidents permanents et citoyens canadiens sont possibles quelques mois avant le placement Coop. Si tu es étudiant international, vise surtout les entreprises privées et les organismes communautaires."
+  # utter_faq_permis_stage:
+  # - text: "Oui, un placement COOP est considéré comme un cours, donc le permis de travail ne suffit pas, il faut demander un permis de stage auprès de l’IRCC."
+  utter_remercier:
+  - text: "Avec plaisir 😊 ! N’hésite pas si tu as d’autres questions."
+  utter_contacter_service_placement:
+  - text: |
+      Si vous avez besoin d'aide supplémentaire, veuillez contacter :
+      📧 emploi-coop@collegelacite.ca  
+      📍 Service de placement en emploi, pièce B1015  
+      📞 613 742-2483 poste 2477  
+      📠 613 742-2474
+
+  utter_pas_compris:
+  - text: |
+      Je ne peux pas vous aider sur ce sujet. Veuillez consulter la FAQ générale du collège ici :  
+      👉 https://aide.collegelacite.ca/s/?language=fr_CA
+
+actions:
+  - utter_pas_compris
+  - action_repondre_faq
+
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

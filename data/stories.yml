@@ -1,0 +1,74 @@
+version: "3.1"
+
+stories:
+
+- story: chemin heureux
+  steps:
+  - intent: saluer
+  - action: utter_saluer
+  - intent: humeur_bonne
+  - action: utter_heureux
+
+- story: chemin triste 1
+  steps:
+  - intent: saluer
+  - action: utter_saluer
+  - intent: humeur_mauvaise
+  - action: utter_remonter_moral
+  - action: utter_cela_aide
+  - intent: affirmer
+  - action: utter_heureux
+
+- story: chemin triste 2
+  steps:
+  - intent: saluer
+  - action: utter_saluer
+  - intent: humeur_mauvaise
+  - action: utter_remonter_moral
+  - action: utter_cela_aide
+  - intent: nier
+  - action: utter_au_revoir
+
+- story: salutation puis question sur le retrait
+  steps:
+  - intent: saluer
+  - action: utter_saluer
+  - intent: faq_conditions_retrait
+  - action: utter_faq_conditions_retrait
+
+- story: salutation puis question sur l’admission
+  steps:
+  - intent: saluer
+  - action: utter_saluer
+  - intent: faq_postuler
+  - action: utter_faq_postuler
+
+- story: utilisateur déçu
+  steps:
+  - intent: humeur_mauvaise
+  - action: utter_remonter_moral
+  - action: utter_cela_aide
+  - intent: affirmer
+  - action: utter_heureux
+
+- story: défi au bot
+  steps:
+  - intent: defier_bot
+  - action: utter_je_suis_un_bot
+
+- story: question sur la durée de stage après salutation
+  steps:
+  - intent: saluer
+  - action: utter_saluer
+  - intent: faq_duree_stage
+  - action: utter_faq_duree_stage
+
+# - story: question sur permis de stage sans salutation
+#   steps:
+#   - intent: faq_permis_stage
+#   - action: utter_faq_permis_stage
+
+- story: utilisateur heureux
+  steps:
+  - intent: humeur_bonne
+  - action: utter_heureux
