@@ -42,3 +42,7 @@ next-env.d.ts
 
 # Environment python
 venv/
+venv_backup/
+*.pyd
+*.dll
+
