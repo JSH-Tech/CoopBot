@@ -1,0 +1,379 @@
+version: "3.1"
+
+nlu:
+- intent: saluer
+  examples: |
+    - salut
+    - bonjour
+    - coucou
+    - bonjour à toi
+    - bon matin
+    - bonsoir
+    - hey
+    - salut toi
+    - allons-y
+    - salut mec
+    - bonjour tout le monde
+    - bon après-midi
+
+- intent: au_revoir
+  examples: |
+    - à bientôt
+    - au revoir
+    - à la prochaine
+    - bonne nuit
+    - bye
+    - à plus tard
+    - bonne journée
+    - on se revoit
+    - ciao
+    - bye bye
+
+- intent: affirmer
+  examples: |
+    - oui
+    - ouais
+    - en effet
+    - bien sûr
+    - ça me va
+    - correct
+
+- intent: nier
+  examples: |
+    - non
+    - jamais
+    - je ne pense pas
+    - je n’aime pas ça
+    - pas question
+    - pas vraiment
+
+- intent: humeur_bonne
+  examples: |
+    - parfait
+    - génial
+    - incroyable
+    - je me sens comme un roi
+    - merveilleux
+    - je vais très bien
+    - je suis au top
+    - je suis incroyable
+    - je vais sauver le monde
+    - trop content
+    - extrêmement bien
+    - tout est parfait
+    - tellement bien
+
+- intent: humeur_mauvaise
+  examples: |
+    - ma journée était horrible
+    - je suis triste
+    - je ne me sens pas bien
+    - je suis déçu
+    - super triste
+    - je suis trop triste
+    - triste
+    - très triste
+    - malheureux
+    - pas bien
+    - pas terrible
+    - extrêmement triste
+    - tellement triste
+
+- intent: defier_bot
+  examples: |
+    - es-tu un robot ?
+    - es-tu un humain ?
+    - est-ce que je parle à un bot ?
+    - est-ce que je parle à une personne ?
+
+- intent: faq_conditions_retrait
+  examples: |
+    - Est-ce que je peux me retirer du COOP à n’importe quel moment ?
+    - Puis-je quitter le COOP quand je veux ?
+    - Comment me retirer du COOP ?
+- intent: faq_postuler
+  examples: |
+    - Comment postuler au COOP ?
+    - Comment s’inscrire au mode coopératif ?
+    - Comment faire pour postuler au COOP ?
+
+- intent: faq_jumelage
+  examples: |
+    - Est-ce que le COOP est un service de jumelage ?
+    - Est-ce que vous trouvez les stages pour moi ?
+    - Est-ce que le COOP fait du jumelage ?
+
+- intent: faq_retrait_consequences
+  examples: |
+    - Qu’est-ce qui arrive si je me retire du mode coopératif ?
+    - Quelles sont les conséquences du retrait du COOP ?
+    - Est-ce que je perds mes crédits si je me retire du COOP ?
+
+- intent: faq_conditions_admission
+  examples: |
+    - Si je retire un cours pour passer une reconnaissance des acquis, est-ce que cela affecte mes conditions d’admissions ?
+    - Est-ce que la reconnaissance des acquis a un impact sur mon admission au COOP ?
+    - Est-ce que je peux me retirer d’un cours pour faire une reconnaissance des acquis ?
+
+- intent: faq_experience_passee
+  examples: |
+    - Puis-je faire reconnaitre de l’expérience passée ?
+    - Est-ce qu’un emploi passé peut compter comme expérience COOP ?
+    - Est-ce que je peux faire reconnaître un emploi passé comme stage COOP ?
+
+- intent: faq_conditions_generales
+  examples: |
+    - Quelles sont les conditions générales du COOP ?
+    - Y a-t-il des règles spécifiques à respecter dans le COOP ?
+    - Quelles sont les conditions d’admission au COOP ?
+
+- intent: faq_garantie_placement
+  examples: |
+    - Ai-je la garantie d’un placement COOP ?
+    - Est-ce que je suis sûr d’avoir un stage avec le COOP ?
+    - Est-ce que je vais avoir un stage COOP garanti ?
+
+- intent: faq_anglais
+  examples: |
+    - Si mon niveau d’anglais est débutant, est-ce que je peux obtenir un COOP ?
+    - Est-ce qu’un bon niveau d’anglais est obligatoire pour le COOP ?
+    - Est-ce que je dois parler anglais pour faire un stage COOP ?
+
+- intent: faq_conseillere
+  examples: |
+    - Comment savoir qui est ma conseillère ?
+    - Où puis-je trouver le nom de ma conseillère COOP ?
+    - Qui est ma conseillère COOP ?
+
+- intent: faq_bureaux
+  examples: |
+    - Ou sont les bureaux de l’équipe COOP, comment prendre un rendez-vous ?
+    - Comment prendre un rendez-vous avec la conseillère COOP ?
+    - Où se trouvent les bureaux de l’équipe COOP ?
+
+- intent: faq_apres_atelier
+  examples: |
+    - J’ai terminé mon atelier de préparation, maintenant je fais quoi ?
+    - Que faire après l’atelier COOP ?
+    - Quelles sont les prochaines étapes après l’atelier ?
+
+- intent: faq_date_stage
+  examples: |
+    - Quand est mon stage ?
+    - Comment connaître la date de mon stage COOP ?
+    - Quand est-ce que je fais mon stage ?
+
+- intent: faq_lieux_stage
+  examples: |
+    - Où chercher des lieux de stage ?
+    - Comment trouver des offres de stage ?
+    - Où puis-je trouver des offres de stage ?
+
+- intent: faq_periode_stage
+  examples: |
+    - Puis-je faire mon stage au trimestre que je désire ?
+    - Est-ce que je peux choisir la période de mon stage ?
+    - Est-ce que je peux choisir la date de mon stage ?
+
+- intent: faq_atelier_echeance
+  examples: |
+    - Qu’arrive-t-il si je ne complète pas l’atelier à la date d’échéance ?
+    - Que se passe-t-il si je ne termine pas l’atelier à temps ?
+    - Est-ce que je peux faire l’atelier après la date limite ?
+
+- intent: faq_validation_atelier
+  examples: |
+    - Comment savoir si j’ai validé l’atelier ?
+    - Quelles sont les conditions pour valider l’atelier COOP ?
+    - Comment vérifier si j’ai terminé l’atelier ?
+
+- intent: faq_pigeonnier_cv
+  examples: |
+    - J’ai soumis mon CV dans le pigeonnier et après correction je dois le reprendre. Quand je le reprends je le re soumets dans le pigeonnier ?
+    - Je dois soumettre mon CV corrigé dans le pigeonnier ?
+    - Est-ce que je dois soumettre mon CV corrigé dans le pigeonnier ?
+
+- intent: faq_depot_cv
+  examples: |
+    - Où est-ce que je dois déposer mon CV ?
+    - Comment déposer mon CV dans le pigeonnier ?
+    - Où soumettre mon CV ?
+
+- intent: faq_pigeonnier_vide
+  examples: |
+    - Je vais dans le pigeonnier et je ne vois rien, est-ce normal ?
+    - Pourquoi je ne vois rien dans le pigeonnier ?
+    - Pourquoi le pigeonnier est vide ?
+
+- intent: faq_retard_correction_cv
+  examples: |
+    - J’ai reçu la rétroaction pour mon CV – j’ai apporté les corrections nécessaires et soumis à nouveau et je n’ai pas de nouvelles depuis 1 semaine, est-ce normal ?
+    - Est-ce normal de ne pas avoir de réponse rapide après la soumission du CV ?
+
+- intent: faq_cherche_qui
+  examples: |
+    - Qui trouve le placement COOP ?
+    - Est-ce moi qui dois chercher le stage COOP ?
+
+- intent: faq_stage_ottawa
+  examples: |
+    - Est-ce que je peux faire un placement COOP à l’extérieur d’Ottawa ?
+    - Puis-je faire mon stage ailleurs qu’à Ottawa ?
+
+- intent: faq_stage_college
+  examples: |
+    - Est-ce qu’il y a des placements COOP possibles au collège ?
+    - Puis-je faire un stage directement au collège ?
+
+- intent: faq_stage_remunere
+  examples: |
+    - Est-ce que le placement est bénévole ou rémunéré ? Si rémunéré, quel est le salaire ?
+    - Quel est le salaire pour un placement COOP ?
+    - Est-ce que je vais être payé pour mon stage ?
+
+- intent: faq_aucun_contact_employeur
+  examples: |
+    - Est-ce normal qu’un employeur ne communique pas avec moi ?
+    - Pourquoi l’employeur ne m’a pas contacté ?
+    - Est-ce que je dois contacter l’employeur si je n’ai pas de nouvelles ?
+
+- intent: faq_nombre_contacts
+  examples: |
+    - Combien de contacts faut-il faire avec des employeurs pour obtenir un COOP ?
+    - Combien d’entreprises dois-je contacter ?
+    - Combien de fois dois-je contacter un employeur ?
+
+- intent: faq_stage_etranger
+  examples: |
+    - Est-ce possible de faire mon placement COOP à l’extérieur du Canada ?
+    - Puis-je faire mon stage à l’étranger ?
+    - Est-ce que je peux faire un stage à l’international ?
+
+- intent: faq_emploi_compte
+  examples: |
+    - J’occupe présentement un emploi dans mon domaine d’études, est-ce que cela peut compter comme un placement COOP ?
+    - Puis-je faire reconnaître mon emploi comme stage ?
+    - Je travaille déjà dans mon domaine, est-ce que ça compte comme un stage COOP ?
+
+- intent: faq_duree_stage
+  examples: |
+    - Quelle est la durée minimale d’un stage COOP ?
+    - Combien d’heures faut-il pour valider un stage COOP ?
+    - Est-ce que je peux faire un stage de moins de 12 semaines ?
+
+- intent: faq_propre_offre
+  examples: |
+    - J’ai trouvé ma propre offre pour un placement, que dois-je faire pour le faire approuver ?
+    - Comment déclarer un stage que j’ai trouvé moi-même ?
+    - J’ai trouvé un stage par moi-même, que dois-je faire ?
+
+- intent: faq_aucun_affichage
+  examples: |
+    - Je ne vois pas d’affichages de poste dans la plateforme La Cité Emplois, est-ce normal ?
+    - Pourquoi je ne vois pas d’offres de stage sur la plateforme ?
+    - Pourquoi il n’y a pas d’offres de stage sur La Cité Emplois ?
+
+- intent: faq_commission
+  examples: |
+    - Est-ce que je peux accepter un poste qui me paye 100 % à commission ?
+    - Est-ce que les stages à commission sont acceptés ?
+    - Est-ce que je peux accepter un emploi à commission ?
+
+- intent: faq_recherche_post_acceptation
+  examples: |
+    - Est-ce que je peux continuer ma recherche de COOP une fois que j’ai accepté un poste ?
+    - Puis-je chercher un autre stage après en avoir accepté un ?
+
+- intent: faq_sequence
+  examples: |
+    - Dois-je absolument suivre la séquence stage/étude prescrite par le bureau COOP ?
+    - Puis-je modifier la séquence stage/étude ?
+
+- intent: faq_voyage_during_stage
+  examples: |
+    - J’ai un voyage de planifié pendant la période où a lieu mon placement et je veux faire COOP. Qu’est-ce que je fais ?
+    - Puis-je voyager pendant mon stage COOP ?
+
+# - intent: faq_frais_paiement
+#   examples: |
+#     - Comment payer les frais de 350 $ ?
+#     - Où payer les frais COOP ?
+#     - Est-ce que je peux payer mes frais COOP en ligne ?
+
+# - intent: faq_frais_verification
+#   examples: |
+#     - Comment savoir si j’ai payé mes frais COOP ?
+#     - Comment vérifier le paiement des frais COOP ?
+
+# - intent: faq_internationaux
+#   examples: |
+#     - J’ai un permis d’études et un permis de travail, je dois demander un permis de stage ?
+#     - Les étudiants internationaux peuvent-ils participer au COOP ?
+#     - Est-ce que je dois avoir un permis de travail pour faire un stage COOP ?
+
+# - intent: faq_permis_stage
+#   examples: |
+#     - Je dois demander un permis de stage ?
+#     - Le permis de travail suffit-il pour faire un COOP ?
+
+- intent: remercier
+  examples: |
+    - merci
+    - okay merci
+    - d'accord merci
+    - ok
+    - okay
+    - c’est bon merci
+    - je comprends merci
+    - merci beaucoup
+    - merci pour votre aide
+    - merci pour votre réponse
+    - merci pour l’information
+
+- intent: redirection_service
+  examples: |
+    - Cette réponse ne m'aide pas
+    - Je ne suis pas satisfait
+    - Ce n’est pas clair
+    - J’ai besoin de parler à quelqu’un
+    - Je veux contacter le service
+    - Je veux parler à un agent
+    - Je veux parler à un conseiller
+    - Je veux parler à une personne
+    - Je veux parler à un humain
+    - Je veux parler à un conseiller COOP
+    - Je veux parler à un agent COOP
+    - Je veux parler à un conseiller en emploi
+    - Je veux parler à un conseiller en stage
+    - Je veux parler à un conseiller en placement
+    - Je veux parler à un conseiller en stage COOP
+    - Je veux parler à un conseiller en emploi COOP
+    - Je veux parler à un conseiller en placement COOP
+    - Je veux parler à un conseiller en stage coopératif
+    - Je veux parler à un conseiller en emploi coopératif
+
+- intent: incompris
+  examples: |
+    - Quelle est la météo ?
+    - Peux-tu me parler du café ?
+    - Qui est le président du Canada ?
+    - Comment faire un gâteau ?
+    - Quel est le sens de la vie ?
+    - Quelle est la capitale de la France ?
+    - Quel est le meilleur film de tous les temps ?
+    - Quel est le meilleur restaurant à Ottawa ?
+    - Quel est le meilleur livre que tu as lu ?
+    - Quel est le meilleur endroit pour voyager ?
+    - Quel est le meilleur moyen de transport ?
+    - Quel est le meilleur moyen de se déplacer à Ottawa ?
+    - Quel est le meilleur moyen de se rendre à l’aéroport ?
+    - Quel est le meilleur moyen de se rendre à Toronto ?
+    - Quel est le meilleur moyen de se rendre à Montréal ?
+    - Quel est le meilleur moyen de se rendre à Vancouver ?
+
+- intent: faq_dynamique
+  examples: |
+    - Comment payer les frais de 350 $ ?
+    - Comment savoir si j’ai payé mes frais COOP ?
+    - J’ai un permis d’études et un permis de travail, je dois demander un permis de stage ?
+    - Si je suis étudiant.e international.e, est-ce que je peux me trouver un COOP ?
