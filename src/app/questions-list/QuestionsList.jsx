@@ -13,7 +13,7 @@ const QuestionsList = () => {
   const questionsPerPage = 5;
 
   // Récupérer les catégories uniques à partir des questions
-  const categories = ["Toutes", ...new Set(questions.map((q) => q.categorie))];
+  const categories = ["TOUTES", ...new Set(questions.map((q) => q.categorie))];
 
   useEffect(() => {
     const fetchQuestions = async () => {

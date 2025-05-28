@@ -10,14 +10,14 @@ import Contacts from "@/components/chatbot-components/Contacts";
 
 /**
  * Gère l'envoi d'une question par l'utilisateur au chatbot.
- * 
+ *
  * - Ajoute la question de l'utilisateur à la liste des messages.
  * - Envoie la question au serveur Rasa via une requête HTTP POST.
  * - Ajoute la réponse du bot à la liste des messages.
  * - Affiche les contacts si la réponse du bot contient une adresse email spécifique.
  * - Enregistre l'interaction dans la base de données si les informations utilisateur sont disponibles.
  * - Gère l'état de chargement et les erreurs de connexion.
- * 
+ *
  * @async
  * @function handleSend
  * @returns {Promise<void>}
@@ -32,7 +32,12 @@ const ChatBot = () => {
   const [messages, setMessages] = useState([]);
 
   useEffect(() => {
-    setMessages([{ from: "bot", text: "Bonjour, je suis le chatbot du mode coopératif, disponible pour vous aider !" }]);
+    setMessages([
+      {
+        from: "bot",
+        text: "Bonjour, je suis le chatbot du mode coopératif, disponible pour vous aider !",
+      },
+    ]);
   }, []);
 
   // Vérifie si l'utilisateur a déjà un ID de visiteur
@@ -47,9 +52,11 @@ const ChatBot = () => {
   // Référence pour faire défiler vers le bas
   useEffect(() => {
     if (bottomRef.current) {
-      bottomRef.current.scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => {
+        bottomRef.current.scrollIntoView({ behavior: "smooth" });
+      }, 0);
     }
-  }, [messages]);
+  }, [messages, showContacts]); // Added showContacts to the dependency array
 
   const handleSend = async () => {
     if (question.trim()) {
@@ -59,20 +66,23 @@ const ChatBot = () => {
       // Début du chargement
       setIsLoading(true);
       try {
-        const response = await fetch("http://localhost:5005/webhooks/rest/webhook", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            sender: visitorId || "default_user",
-            message: question,
-          }),
-        });
+        const response = await fetch(
+          "http://localhost:5005/webhooks/rest/webhook",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              sender: visitorId || "default_user",
+              message: question,
+            }),
+          }
+        );
 
         const data = await response.json();
 
-        // Vérification de la réponse du serveur Rasa 
+        // Vérification de la réponse du serveur Rasa
         const botResponses = data.map((msg) => {
           if (msg.text?.includes("📧 emploi-coop@collegelacite.ca")) {
             return { from: "bot", component: <Contacts /> };
@@ -80,12 +90,15 @@ const ChatBot = () => {
           return { from: "bot", text: msg.text };
         });
 
-
         setMessages((prev) => [...prev, ...botResponses]);
 
-        // Optionnel : afficher les contacts si l'une des réponses contient une clé spéciale 
+        // Optionnel : afficher les contacts si l'une des réponses contient une clé spéciale
         // (par exemple, une adresse e-mail spécifique)
-        if (botResponses.some(msg => msg.text?.includes("📧 emploi-coop@collegelacite.ca"))) {
+        if (
+          botResponses.some((msg) =>
+            msg.text?.includes("📧 emploi-coop@collegelacite.ca")
+          )
+        ) {
           setShowContacts(true);
         } else {
           setShowContacts(false);
@@ -102,19 +115,18 @@ const ChatBot = () => {
             body: JSON.stringify({
               ...JSON.parse(userInfo),
               question: lastQuestion,
-              reponse: botResponses.map(r => r.text).join("\n"),
+              reponse: botResponses.map((r) => r.text).join("\n"),
             }),
           });
           console.log("Enregistrement envoyé :", {
             ...JSON.parse(userInfo),
             question: lastQuestion,
-            reponse: botResponses.map(r => r.text).join("\n")
+            reponse: botResponses.map((r) => r.text).join("\n"),
           });
         }
         // Vider après enregistrement
 
         setQuestion("");
-
       } catch (error) {
         setMessages((prev) => [
           ...prev,
@@ -126,7 +138,6 @@ const ChatBot = () => {
       }
     }
   };
-
 
   return (
     <div className="absolute right-1 bottom-1 w-full h-full flex flex-col rounded border-1 border-gray-300 md:w-[25rem] md:h-[35rem]">
@@ -146,7 +157,6 @@ const ChatBot = () => {
             </div>
           )
         )}
-
 
         {/* Indicateur de chargement */}
         {isLoading && (

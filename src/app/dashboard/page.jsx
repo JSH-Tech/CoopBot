@@ -1,6 +1,8 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { BarChart3, Users, MessageSquare, Database } from "lucide-react";
+import LaCiteLogo from "@/components/LaCiteLogo";
+import MenuModerateur from "@/components/menu/MenuModerateur";
 
 const StatCard = ({ icon: Icon, label, value, loading }) => (
   <div className="flex items-center gap-4 p-4 bg-white rounded-xl shadow border w-full">
@@ -18,7 +20,7 @@ const StatCard = ({ icon: Icon, label, value, loading }) => (
   </div>
 );
 
-const Dashboard = () => {
+const page = () => {
   const [stats, setStats] = useState({
     utilisateurs: 0,
     messages: 0,
@@ -75,46 +77,53 @@ const Dashboard = () => {
   }, []);
 
   return (
-    <div className="p-4 space-y-6 text-black">
-      <h2 className="text-2xl font-bold text-center">
-        Tableau de bord modérateur
-      </h2>
+    <div>
+      <MenuModerateur />
+      <div className="p-4 space-y-6 text-black">
+        <LaCiteLogo />
+        <h2 className="text-2xl font-bold text-center">
+          Tableau de bord modérateur
+        </h2>
+        <p className="text-gray-600 text-center">
+          Consultez les statistiques de la FAQ
+        </p>
 
-      {error && (
-        <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4">
-          <strong className="font-bold">Erreur ! </strong>
-          <span className="block sm:inline">{error}</span>
+        {error && (
+          <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4">
+            <strong className="font-bold">Erreur ! </strong>
+            <span className="block sm:inline">{error}</span>
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <StatCard
+            icon={Users}
+            label="Utilisateurs actifs"
+            value={stats.utilisateurs}
+            loading={loading}
+          />
+          <StatCard
+            icon={MessageSquare}
+            label="Messages reçus"
+            value={stats.messages}
+            loading={loading}
+          />
+          <StatCard
+            icon={BarChart3}
+            label="Interactions enregistrées"
+            value={stats.interactions}
+            loading={loading}
+          />
+          <StatCard
+            icon={Database}
+            label="FAQs enregistrées"
+            value={stats.faqs}
+            loading={loading}
+          />
         </div>
-      )}
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <StatCard
-          icon={Users}
-          label="Utilisateurs actifs"
-          value={stats.utilisateurs}
-          loading={loading}
-        />
-        <StatCard
-          icon={MessageSquare}
-          label="Messages reçus"
-          value={stats.messages}
-          loading={loading}
-        />
-        <StatCard
-          icon={BarChart3}
-          label="Interactions enregistrées"
-          value={stats.interactions}
-          loading={loading}
-        />
-        <StatCard
-          icon={Database}
-          label="FAQs enregistrées"
-          value={stats.faqs}
-          loading={loading}
-        />
       </div>
     </div>
   );
 };
 
-export default Dashboard;
+export default page;

@@ -54,3 +54,5 @@ __pycache__/
 .Python
 .python-version
 *.pyc
+
+src/generated/prisma/
