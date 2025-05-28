@@ -1,27 +1,29 @@
 import { NextResponse } from "next/server";
 import { verify } from "jsonwebtoken";
 
+// Importation des modules nécessaires
+// Définition des routes protégées et des routes d'authentification
 const protectedRoutes = ["/questions-list", "/add-question"];
 
 const authRoutes = ["/login-moderator"];
 
+// Vérification de la présence de la variable d'environnement JWT_SECRET
 if (!process.env.JWT_SECRET) {
   throw new Error("JWT_SECRET environment variable is not set");
 }
 
+// Middleware principal pour gérer les requêtes
 export function middleware(request) {
   const { pathname } = request.nextUrl;
 
   const token = request.cookies.get("moderator_token")?.value;
 
+  // Vérification si la route est protégée
   const isProtectedRoute = protectedRoutes.some(
     (route) => pathname.startsWith(route) || pathname === route
   );
 
-  const isAuthRoute = authRoutes.some(
-    (route) => pathname.startsWith(route) || pathname === route
-  );
-
+  // Redirection vers la page de connexion si le token est manquant ou invalide
   if (isProtectedRoute) {
     if (!token) {
       return NextResponse.redirect(new URL("/login-moderator", request.url));
@@ -36,11 +38,18 @@ export function middleware(request) {
     }
   }
 
+  // Vérification si la route est une route d'authentification
+  const isAuthRoute = authRoutes.some(
+    (route) => pathname.startsWith(route) || pathname === route
+  );
+
+  // Redirection vers la liste des questions si l'utilisateur est déjà authentifié
   if (isAuthRoute && token) {
     try {
       verify(token, process.env.JWT_SECRET);
       return NextResponse.redirect(new URL("/questions-list", request.url));
     } catch (error) {
+      console.error("Erreur capturée dans le middleware :", error);
       return NextResponse.next();
     }
   }
@@ -48,6 +57,7 @@ export function middleware(request) {
   return NextResponse.next();
 }
 
+// Configuration des routes correspondantes au middleware
 export const config = {
   matcher: [
     "/questions-list/:path*",

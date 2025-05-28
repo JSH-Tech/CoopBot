@@ -5,6 +5,7 @@ import ChatBubbleBot from "@/components/chatbot-components/ChatBubbleBot";
 import ChatInput from "@/components/chatbot-components/ChatInput";
 
 const Chat = ({ userData }) => {
+  // Initialisation des états et des références
   const [question, setQuestion] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef(null);
@@ -17,6 +18,7 @@ const Chat = ({ userData }) => {
     },
   ]);
 
+  // Fonction pour faire défiler jusqu'au bas des messages
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
@@ -25,6 +27,7 @@ const Chat = ({ userData }) => {
     scrollToBottom();
   }, [messages]);
 
+  // Fonction pour enregistrer une interaction utilisateur-bot
   const saveInteraction = async (question, answer) => {
     try {
       const response = await fetch("/api/interactions", {
@@ -63,6 +66,7 @@ const Chat = ({ userData }) => {
     }
   };
 
+  // Fonction pour gérer l'envoi d'une question
   const handleSend = async () => {
     if (question.trim()) {
       const trimmedQuestion = question.trim();
@@ -119,24 +123,18 @@ const Chat = ({ userData }) => {
         // Vérifier si la réponse contient des contacts
         // Check if the response contains contact information
         if (botResponse.toLowerCase().includes("contact")) {
-          // Instead of using a separate state, we'll format the bot response 
-          // to display the contact information in the chat bubble
           const formattedResponse = `${botResponse}`;
-          
-          // Use the formatted response instead
-          setMessages([...newMessages, { from: "bot", text: formattedResponse }]);
+          setMessages([
+            ...newMessages,
+            { from: "bot", text: formattedResponse },
+          ]);
           await saveInteraction(trimmedQuestion, formattedResponse);
         } else {
-          // Normal flow for non-contact responses
           setMessages([...newMessages, { from: "bot", text: botResponse }]);
           await saveInteraction(trimmedQuestion, botResponse);
         }
 
-        // Add this return to prevent the original setMessages call below
         return;
-
-        setMessages([...newMessages, { from: "bot", text: botResponse }]);
-        await saveInteraction(trimmedQuestion, botResponse);
       } catch (error) {
         console.error("Erreur lors de l'appel à l'API:", error);
         setMessages([
@@ -158,6 +156,7 @@ const Chat = ({ userData }) => {
     }
   };
 
+  // Rendu de l'interface utilisateur du chat
   return (
     <div className="flex flex-col h-full bg-white">
       <div className="flex-1 space-y-2 p-2 overflow-y-auto">

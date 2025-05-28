@@ -17,7 +17,7 @@ export default function QuestionResponseBar({ question, id, category }) {
 
       {/* Zone d'actions */}
       <div className="flex sm:border-l border-gray-300">
-        {/* Lien vers details */}
+        {/* Lien vers détails */}
         <Link
           href={`/questions-list/${id}`}
           className="flex items-center justify-center px-6 py-3 bg-green-600 text-white hover:bg-green-700 transition-colors h-full"
