@@ -8,7 +8,7 @@ const QuestionsList = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
-  const [activeCategory, setActiveCategory] = useState("Toutes");
+  const [activeCategory, setActiveCategory] = useState("TOUTES");
   const [currentPage, setCurrentPage] = useState(1);
   const questionsPerPage = 5;
 
@@ -64,7 +64,7 @@ const QuestionsList = () => {
       question.categorie.toLowerCase().includes(searchTerm.toLowerCase());
 
     const matchesCategory =
-      activeCategory === "Toutes" || question.categorie === activeCategory;
+      activeCategory === "TOUTES" || question.categorie === activeCategory;
 
     return matchesSearch && matchesCategory;
   });

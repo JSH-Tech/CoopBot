@@ -85,7 +85,7 @@ const Formulaire = ({ isSessionActive }) => {
     }
 
     try {
-      const response = await fetch("/api/utilisateurs", {
+      const response = await fetch("/api/users", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

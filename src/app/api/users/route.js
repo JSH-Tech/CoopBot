@@ -61,7 +61,7 @@ export async function POST(request) {
       error
     );
     return NextResponse.json(
-      { error: "Erreur lors de la création/mise à jour de l'utilisateur" },
+      { error: "Erreur lors de la création ou de la mise à jour de l'utilisateur" },
       { status: 500 }
     );
   }
