@@ -4,7 +4,7 @@ import Button from "@/components/Button";
 import IconBotLogo from "@/components/chatbot-components/IconBotLogo";
 import Chat from "@/components/chatbot-components/Chat";
 import ChatHeader from "@/components/chatbot-components/ChatHeader";
-import { showError, showSuccess } from "@/utils/notifications";
+import { showError } from "@/utils/notifications";
 
 const Formulaire = ({ isSessionActive }) => {
   const [showChat, setShowChat] = useState(false);
@@ -15,8 +15,8 @@ const Formulaire = ({ isSessionActive }) => {
     email: "",
   });
 
+  // Si une session est active, récupérer les données utilisateur
   useEffect(() => {
-    // Si une session est active, récupérer les données utilisateur
     if (isSessionActive) {
       try {
         const userData = localStorage.getItem("chatbot_user_data");
@@ -30,8 +30,8 @@ const Formulaire = ({ isSessionActive }) => {
     }
   }, [isSessionActive]);
 
+  // Si l'utilisateur ignore le formulaire, on stocke un ID temporaire
   const handleShowChat = () => {
-    // Si l'utilisateur ignore le formulaire, on stocke un ID temporaire
     const tempUserData = {
       id: `temp_${Date.now()}`,
       name: "Anonyme",
@@ -54,6 +54,7 @@ const Formulaire = ({ isSessionActive }) => {
     setShowChat(true);
   };
 
+  // Fonction pour gérer les changements dans les champs du formulaire
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -62,10 +63,11 @@ const Formulaire = ({ isSessionActive }) => {
     }));
   };
 
+  // Fonction pour valider et soumettre le formulaire
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // If form is empty, treat as ignoring the form
+    // Si le formulaire est vide, traiter comme s'il était ignoré
     if (
       !formData.name &&
       !formData.session &&
@@ -83,7 +85,6 @@ const Formulaire = ({ isSessionActive }) => {
     }
 
     try {
-      // Créer ou mettre à jour l'utilisateur dans la base de données
       const response = await fetch("/api/utilisateurs", {
         method: "POST",
         headers: {
@@ -92,14 +93,12 @@ const Formulaire = ({ isSessionActive }) => {
         body: JSON.stringify(formData),
       });
 
-      // Obtenir le texte de la réponse
       const textResponse = await response.text();
       let userData;
 
       try {
-        // Essayer de parser le texte en JSON
         userData = textResponse ? JSON.parse(textResponse) : null;
-      } catch (jsonError) {
+      } catch {
         console.error("Failed to parse response as JSON:", textResponse);
         throw new Error("Format de réponse invalide du serveur");
       }
@@ -115,10 +114,8 @@ const Formulaire = ({ isSessionActive }) => {
         throw new Error("Aucune donnée utilisateur reçue du serveur");
       }
 
-      // Met à jour formData avec l'id renvoyé pour que Chat récupère l'utilisateur
       setFormData((prev) => ({ ...prev, id: userData.id }));
 
-      // Sauvegarder les données utilisateur dans le localStorage
       localStorage.setItem(
         "chatbot_user_data",
         JSON.stringify({
@@ -127,7 +124,6 @@ const Formulaire = ({ isSessionActive }) => {
         })
       );
 
-      // Créer une nouvelle session
       const sessionData = {
         startTime: new Date().toISOString(),
         expiry: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),

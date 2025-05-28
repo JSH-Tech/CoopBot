@@ -60,7 +60,7 @@ export default function LoginModerator() {
         const textResponse = await response.text();
         let errorMessage = "Erreur lors de la connexion";
 
-        // Essayer de parser le texte en JSON seulement s'il y a du contenu
+        // Parser le texte en JSON
         if (textResponse && textResponse.trim()) {
           // Utiliser un bloc try sans bloc catch
           const maybeJson = (() => {

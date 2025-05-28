@@ -37,7 +37,7 @@ export default function MenuModerateur() {
   };
 
   const links = [
-    { label: "Accueil", href: "/" },
+    { label: "Dashboard", href: "/dashboard" },
     { label: "Interactions", href: "/interactions" },
     { label: "FAQ", href: "/questions-list" },
   ];

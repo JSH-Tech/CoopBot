@@ -3,11 +3,10 @@ import React, { useState, useEffect, useRef } from "react";
 import ChatBubbleUser from "@/components/chatbot-components/ChatBubbleUser";
 import ChatBubbleBot from "@/components/chatbot-components/ChatBubbleBot";
 import ChatInput from "@/components/chatbot-components/ChatInput";
-import Contacts from "@/components/chatbot-components/Contacts";
 
 const Chat = ({ userData }) => {
+  // Initialisation des états et des références
   const [question, setQuestion] = useState("");
-  const [showContacts, setShowContacts] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef(null);
   const [messages, setMessages] = useState([
@@ -19,6 +18,7 @@ const Chat = ({ userData }) => {
     },
   ]);
 
+  // Fonction pour faire défiler jusqu'au bas des messages
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
@@ -27,6 +27,7 @@ const Chat = ({ userData }) => {
     scrollToBottom();
   }, [messages]);
 
+  // Fonction pour enregistrer une interaction utilisateur-bot
   const saveInteraction = async (question, answer) => {
     try {
       const response = await fetch("/api/interactions", {
@@ -65,6 +66,7 @@ const Chat = ({ userData }) => {
     }
   };
 
+  // Fonction pour gérer l'envoi d'une question
   const handleSend = async () => {
     if (question.trim()) {
       const trimmedQuestion = question.trim();
@@ -119,12 +121,20 @@ const Chat = ({ userData }) => {
           "Je suis désolé, je n'ai pas trouvé de réponse appropriée à votre question.";
 
         // Vérifier si la réponse contient des contacts
+        // Check if the response contains contact information
         if (botResponse.toLowerCase().includes("contact")) {
-          setShowContacts(true);
+          const formattedResponse = `${botResponse}`;
+          setMessages([
+            ...newMessages,
+            { from: "bot", text: formattedResponse },
+          ]);
+          await saveInteraction(trimmedQuestion, formattedResponse);
+        } else {
+          setMessages([...newMessages, { from: "bot", text: botResponse }]);
+          await saveInteraction(trimmedQuestion, botResponse);
         }
 
-        setMessages([...newMessages, { from: "bot", text: botResponse }]);
-        await saveInteraction(trimmedQuestion, botResponse);
+        return;
       } catch (error) {
         console.error("Erreur lors de l'appel à l'API:", error);
         setMessages([
@@ -146,6 +156,7 @@ const Chat = ({ userData }) => {
     }
   };
 
+  // Rendu de l'interface utilisateur du chat
   return (
     <div className="flex flex-col h-full bg-white">
       <div className="flex-1 space-y-2 p-2 overflow-y-auto">
@@ -177,7 +188,6 @@ const Chat = ({ userData }) => {
             </div>
           </div>
         )}
-        {showContacts && <ChatBubbleBot message={<Contacts />} />}
         <div ref={messagesEndRef} />
       </div>
       <ChatInput
