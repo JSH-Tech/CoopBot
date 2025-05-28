@@ -95,15 +95,15 @@ async function main() {
     });
   }
 
-  for (const faqData of faqsSupplementaires) {
-    await prisma.repertoireFAQ.create({
-      data: faqData,
-    });
-  }
+//   for (const faqData of faqsSupplementaires) {
+//     await prisma.repertoireFAQ.create({
+//       data: faqData,
+//     });
+//   }
 
   console.log("Seeding terminé avec succès !");
   console.log(`${faqsFromFile.length} FAQs ajoutées depuis le fichier`);
-  console.log(`${faqsSupplementaires.length} FAQs supplémentaires ajoutées`);
+//   console.log(`${faqsSupplementaires.length} FAQs supplémentaires ajoutées`);
 }
 
 main()

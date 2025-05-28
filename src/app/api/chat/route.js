@@ -60,7 +60,7 @@ export async function POST(request) {
       console.error("Error communicating with RASA:", rasaError);
       return NextResponse.json(
         {
-          error: `Erreur de communication avec le chatbot: ${rasaError.message}`,
+          error: `Erreur de communication avec le chatbot: ${rasaError.message}.`,
         },
         { status: 502 }
       );

@@ -307,12 +307,13 @@ nlu:
 
 # - intent: faq_internationaux
 #   examples: |
-#     - J’ai un permis d’études et un permis de travail, je dois demander un permis de stage ?
+#     - Si je suis étudiant.e international.e, est-ce que je peux me trouver un COOP ?
 #     - Les étudiants internationaux peuvent-ils participer au COOP ?
 #     - Est-ce que je dois avoir un permis de travail pour faire un stage COOP ?
 
 # - intent: faq_permis_stage
 #   examples: |
+#     - J’ai un permis d’études et un permis de travail, je dois demander un permis de stage ?
 #     - Je dois demander un permis de stage ?
 #     - Le permis de travail suffit-il pour faire un COOP ?
 

@@ -44,10 +44,10 @@ intents:
 - faq_recherche_post_acceptation
 - faq_sequence
 - faq_voyage_during_stage
-- faq_frais_paiement
-- faq_frais_verification
-- faq_internationaux
-- faq_permis_stage
+# - faq_frais_paiement
+# - faq_frais_verification
+# - faq_internationaux
+# - faq_permis_stage
 - redirection_service
 - incompris
 - faq_dynamique
