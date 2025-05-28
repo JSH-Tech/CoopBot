@@ -40,9 +40,16 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Environment python
-venv/
-venv_backup/
-*.pyd
-*.dll
-
+# Python environments
+/venv/
+/env/
+/.venv/
+/.env/
+/.virtualenv/
+/virtualenv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.python-version

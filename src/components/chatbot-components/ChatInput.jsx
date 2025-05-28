@@ -1,9 +1,12 @@
-export default function ChatInput({ value, onChange, onSend }) {
-  const isDisabled = !value.trim();
-
+export default function ChatInput({
+  value,
+  onChange,
+  onSend,
+  disabled = false,
+}) {
   const handleKeyDown = (e) => {
-    if (e.key === "Enter" && !isDisabled) {
-      e.preventDefault(); // Empêche un comportement inattendu
+    if (e.key === "Enter" && !disabled && value.trim()) {
+      e.preventDefault();
       onSend();
     }
   };
@@ -14,24 +17,24 @@ export default function ChatInput({ value, onChange, onSend }) {
       <div className="flex items-center bg-white border border-gray-300 rounded-full px-5 py-1.5 mr-2 h-10 max-w-[350px] w-full">
         <input
           type="text"
-          placeholder="Écris ta question"
+          placeholder={
+            disabled ? "En cours de traitement..." : "Écris ta question"
+          }
           value={value}
           onChange={onChange}
           onKeyDown={handleKeyDown}
-          aria-label="Champ de saisie du message"
-          className="flex-1 bg-transparent outline-none text-base"
+          disabled={disabled}
+          className="flex-1 bg-transparent outline-none text-base disabled:opacity-50"
+          aria-label="Entrer votre question"
         />
       </div>
 
       {/* Bouton vert rond */}
       <button
         onClick={onSend}
-        disabled={isDisabled}
-        className={`w-15 h-10 rounded-full flex items-center justify-center text-lg ${
-          isDisabled
-            ? "bg-gray-400 cursor-not-allowed"
-            : "bg-green-700 hover:bg-green-800 text-white"
-        }`}
+        disabled={disabled || !value.trim()}
+        className="w-15 h-10 bg-green-700 text-white rounded-full flex items-center justify-center text-lg hover:bg-green-800 hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-green-700"
+        aria-label="Envoyer la question"
       >
         →
       </button>

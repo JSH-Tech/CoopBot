@@ -1,117 +1,154 @@
 "use client";
 import React, { useState } from "react";
+import Button from "@/components/Button";
+import { useRouter } from "next/navigation";
 
 const AddQuestion = () => {
+  const router = useRouter();
   const [question, setQuestion] = useState("");
-  const [reponse, setReponse] = useState("");
-  const [categorie, setCategorie] = useState("");
-  const [typeReponse, setTypeReponse] = useState("");
-  const [feedback, setFeedback] = useState(null);
-  const moderateurId = 1;
+  const [answer, setAnswer] = useState("");
+  const [category, setCategory] = useState("generale");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
-  const handleSubmit = async () => {
-    if (!question.trim() || !reponse.trim() || !categorie || !typeReponse) {
-      setFeedback({ type: "error", message: "Veuillez remplir tous les champs obligatoires." });
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!question.trim() || !answer.trim()) {
+      setError("La question et la réponse sont requises");
       return;
     }
 
-    const payload = {
-      question,
-      reponse,
-      categorie,
-      type_reponse: typeReponse,
-      moderateur_id: moderateurId,
-    };
-
     try {
-      const res = await fetch("/api/faq", {
+      setLoading(true);
+      setError(null);
+
+      // Dans un environnement réel, vous devriez avoir un ID de modérateur stocké dans votre session
+      // Pour cet exemple, on utilise l'ID 1
+      const moderateurId = 1;
+
+      const response = await fetch("/api/questions", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          question: question,
+          reponse: answer,
+          categorie: category,
+          moderateur_id: moderateurId,
+          type_reponse: "standard", // Valeur par défaut
+        }),
       });
 
-      if (res.ok) {
-        setFeedback({ type: "success", message: "✅ Question enregistrée avec succès." });
-        setQuestion("");
-        setReponse("");
-      } else {
-        const err = await res.json();
-        setFeedback({ type: "error", message: `❌ Erreur: ${err.error}` });
+      if (!response.ok) {
+        const textResponse = await response.text();
+        let errorMessage = "Erreur lors de l'ajout de la question";
+
+        if (textResponse) {
+          try {
+            const errorData = JSON.parse(textResponse);
+            if (errorData.error) {
+              errorMessage = errorData.error;
+            }
+          } catch (parseError) {
+            console.error("Réponse non-JSON reçue:", textResponse, parseError);
+          }
+        }
+
+        throw new Error(errorMessage);
       }
-    } catch (error) {
-      console.error("Erreur enregistrement:", error);
-      setFeedback({ type: "error", message: "❌ Une erreur est survenue lors de l’enregistrement." });
+
+      // Rediriger vers la liste des questions après l'ajout
+      router.push("/questions-list");
+    } catch (err) {
+      console.error("Error adding question:", err);
+      setError(err.message);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div>
-      <h2 className="text-xl font-medium text-center mb-6">Enregistrer une question-réponse</h2>
+    <div className="flex justify-center mb-8">
+      {error && (
+        <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+          {error}
+        </div>
+      )}
 
-      <div className="flex flex-col gap-4 mb-6 md:w-[30rem]">
-        <textarea
-          className="bg-white border border-gray-300 rounded-xl shadow p-2 h-24 w-full focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500"
-          placeholder="Écris ta question..."
-          value={question}
-          onChange={(e) => setQuestion(e.target.value)}
-        />
-
-        <textarea
-          className="bg-white border border-gray-300 rounded-xl shadow p-2 h-32 w-full focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500"
-          placeholder="Écris la réponse..."
-          value={reponse}
-          onChange={(e) => setReponse(e.target.value)}
-        />
-
-        <select
-          value={categorie}
-          onChange={(e) => setCategorie(e.target.value)}
-          className="border border-gray-300 rounded p-2 focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500"
-        >
-          <option value="" disabled>Categorie de question</option>
-          <option>Processus d’admission</option>
-          <option>Trimestre de préparation</option>
-          <option>Atelier de préparation</option>
-          <option>Étudiant.e.s internationaux</option>
-          <option>Frais COOP</option>
-          <option>Recherche de placement COOP</option>
-          <option>Pendant mon placement COOP</option>
-          <option>Contacts</option>
-        </select>
-
-        <select
-          value={typeReponse}
-          onChange={(e) => setTypeReponse(e.target.value)}
-          className="border border-gray-300 rounded p-2 focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500"
-        >
-          <option value="" disabled>Type de reponse</option>
-          <option value="standard">Standard</option>
-          <option value="redirection">Redirection</option>
-          <option value="incertaine">Incertaine</option>
-        </select>
-
-        {/* Message de feedback */}
-        {feedback && (
-          <div
-            className={`rounded p-2 text-sm ${feedback.type === "success"
-                ? "bg-green-100 text-green-800 border border-green-400"
-                : "bg-red-100 text-red-800 border border-red-400"
-              }`}
-          >
-            {feedback.message}
+      <form onSubmit={handleSubmit}>
+        <div className="flex flex-col gap-4 mb-6 md:w-[30rem]">
+          {/* Champ pour la catégorie */}
+          <div className="mb-2">
+            <label
+              htmlFor="category"
+              className="block mb-2 text-sm font-medium"
+            >
+              Catégorie
+            </label>
+            <select
+              id="category"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              className="bg-white border border-gray-300 rounded-xl shadow p-2 w-full focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500"
+            >
+              <option value="generale">Générale</option>
+              <option value="admission">Admission</option>
+              <option value="cours">Cours</option>
+              <option value="campus">Campus</option>
+              <option value="services">Services</option>
+              <option value="coop">Coop</option>
+            </select>
           </div>
-        )}
-      </div>
 
-      <div className="flex justify-end">
-        <button
-          onClick={handleSubmit}
-          className="bg-green-700 text-white py-1 px-4 rounded-full hover:opacity-90 hover:cursor-pointer"
-        >
-          Enregistrer
-        </button>
-      </div>
+          {/*Champ pour saisir les questions */}
+          <label
+            htmlFor="question-area"
+            className="block mb-2 text-sm font-medium"
+          >
+            Question
+          </label>
+          <textarea
+            className="bg-white border border-gray-300 rounded-xl shadow p-3 h-32 w-full focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500"
+            name="question-area"
+            id="question-area"
+            placeholder="Écrivez votre question ici..."
+            value={question}
+            onChange={(e) => setQuestion(e.target.value)}
+            required
+          ></textarea>
 
+          {/*Champ pour saisir les reponses */}
+          <label
+            htmlFor="answer-area"
+            className="block mb-2 text-sm font-medium"
+          >
+            Réponse
+          </label>
+          <textarea
+            className="bg-white border border-gray-300 rounded-xl shadow p-3 h-48 w-full focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500"
+            name="answer-area"
+            id="answer-area"
+            placeholder="Écrivez votre réponse ici..."
+            value={answer}
+            onChange={(e) => setAnswer(e.target.value)}
+            required
+          ></textarea>
+        </div>
+        <div className="flex justify-end">
+          <Button color="success" type="submit" disabled={loading}>
+            {loading ? (
+              <>
+                <span className="inline-block animate-spin h-4 w-4 border-t-2 border-b-2 border-white rounded-full mr-2"></span>
+                Enregistrement...
+              </>
+            ) : (
+              "Enregistrer"
+            )}
+          </Button>
+        </div>
+      </form>
     </div>
   );
 };

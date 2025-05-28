@@ -40,24 +40,30 @@ model Utilisateur {
 
 model RepertoireFAQ {
   id            Int          @id @default(autoincrement())
-  question      String
-  reponse       String
-  categorie     String //
+  question      String       @db.Text
+  reponse       String       @db.Text
+  categorie     String
   moderateur_id Int
   type_reponse  type_reponse
 
   modificateur Utilisateur   @relation("ModifieFAQ", fields: [moderateur_id], references: [id])
   interactions Interaction[] @relation("FAQInterrogee")
+
+  @@index([categorie])
 }
 
 model Interaction {
   id              Int      @id @default(autoincrement())
   utilisateur_id  Int?
   faq_id          Int?
-  question_posee  String
-  reponse_envoyee String
+  question_posee  String   @db.Text
+  reponse_envoyee String   @db.Text
   heure_date      DateTime @default(now())
 
   utilisateur Utilisateur?   @relation("InteractionAvecUser", fields: [utilisateur_id], references: [id])
   faq         RepertoireFAQ? @relation("FAQInterrogee", fields: [faq_id], references: [id])
+
+  @@index([utilisateur_id])
+  @@index([faq_id])
+  @@index([heure_date])
 }
