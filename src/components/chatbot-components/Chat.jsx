@@ -3,11 +3,9 @@ import React, { useState, useEffect, useRef } from "react";
 import ChatBubbleUser from "@/components/chatbot-components/ChatBubbleUser";
 import ChatBubbleBot from "@/components/chatbot-components/ChatBubbleBot";
 import ChatInput from "@/components/chatbot-components/ChatInput";
-import Contacts from "@/components/chatbot-components/Contacts";
 
 const Chat = ({ userData }) => {
   const [question, setQuestion] = useState("");
-  const [showContacts, setShowContacts] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef(null);
   const [messages, setMessages] = useState([
@@ -119,9 +117,23 @@ const Chat = ({ userData }) => {
           "Je suis désolé, je n'ai pas trouvé de réponse appropriée à votre question.";
 
         // Vérifier si la réponse contient des contacts
+        // Check if the response contains contact information
         if (botResponse.toLowerCase().includes("contact")) {
-          setShowContacts(true);
+          // Instead of using a separate state, we'll format the bot response 
+          // to display the contact information in the chat bubble
+          const formattedResponse = `${botResponse}`;
+          
+          // Use the formatted response instead
+          setMessages([...newMessages, { from: "bot", text: formattedResponse }]);
+          await saveInteraction(trimmedQuestion, formattedResponse);
+        } else {
+          // Normal flow for non-contact responses
+          setMessages([...newMessages, { from: "bot", text: botResponse }]);
+          await saveInteraction(trimmedQuestion, botResponse);
         }
+
+        // Add this return to prevent the original setMessages call below
+        return;
 
         setMessages([...newMessages, { from: "bot", text: botResponse }]);
         await saveInteraction(trimmedQuestion, botResponse);
@@ -177,7 +189,6 @@ const Chat = ({ userData }) => {
             </div>
           </div>
         )}
-        {showContacts && <ChatBubbleBot message={<Contacts />} />}
         <div ref={messagesEndRef} />
       </div>
       <ChatInput
