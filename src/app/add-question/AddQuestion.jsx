@@ -93,12 +93,12 @@ const AddQuestion = () => {
               onChange={(e) => setCategory(e.target.value)}
               className="bg-white border border-gray-300 rounded-xl shadow p-2 w-full focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500"
             >
-              <option value="generale">Générale</option>
-              <option value="admission">Admission</option>
-              <option value="cours">Cours</option>
-              <option value="campus">Campus</option>
-              <option value="services">Services</option>
-              <option value="coop">Coop</option>
+              <option value="GENERALE">GENERALE</option>
+              <option value="ADMISSION">ADMISSION</option>
+              <option value="COURS">COURS</option>
+              <option value="CAMPUS">CAMPUS</option>
+              <option value="SERVICES">SERVICES</option>
+              <option value="COOP">COOP</option>
             </select>
           </div>
 
