@@ -2,7 +2,6 @@
 import React from "react";
 import QuestionsList from "./QuestionsList";
 import LaCiteLogo from "@/components/LaCiteLogo";
-import Dashboard from "@/components/dashboard/Dashboard";
 import MenuModerateur from "@/components/menu/MenuModerateur";
 
 const QuestionsListPage = () => {
@@ -26,8 +25,10 @@ const QuestionsListPage = () => {
               <h1 className="text-2xl text-center font-semibold mb-2">
                 Gestion des questions FAQ
               </h1>
+              <p className="text-gray-600 text-center">
+                Consultez et gérez les questions de la FAQ
+              </p>
             </div>
-            <Dashboard />
             <QuestionsList />
           </div>
         </div>

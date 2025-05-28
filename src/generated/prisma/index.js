@@ -163,7 +163,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "C:\\Users\\jabir\\Desktop\\test-jabir\\CoopBot-jabir-implementation-design\\src\\generated\\prisma",
+      "value": "C:\\Users\\jabir\\Desktop\\projects\\CoopBot\\src\\generated\\prisma",
       "fromEnvVar": null
     },
     "config": {
@@ -177,7 +177,7 @@ const config = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "C:\\Users\\jabir\\Desktop\\test-jabir\\CoopBot-jabir-implementation-design\\prisma\\schema.prisma",
+    "sourceFilePath": "C:\\Users\\jabir\\Desktop\\projects\\CoopBot\\prisma\\schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
@@ -191,7 +191,6 @@ const config = {
     "db"
   ],
   "activeProvider": "postgresql",
-  "postinstall": false,
   "inlineDatasources": {
     "db": {
       "url": {
