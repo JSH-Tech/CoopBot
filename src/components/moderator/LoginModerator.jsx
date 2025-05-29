@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import Button from "@/components/Button";
 import { useRouter } from "next/navigation";
 import authService from "@/services/authService";
+import Link from "next/link";
 
 export default function LoginModerator() {
   const router = useRouter();
@@ -15,9 +16,24 @@ export default function LoginModerator() {
   useEffect(() => {
     // Vérifier si l'utilisateur est déjà connecté
     const checkAuth = async () => {
-      const authStatus = await authService.checkAuth();
-      if (authStatus.authenticated) {
-        router.push("/questions-list");
+      try {
+        console.log("Vérification de l'authentification...");
+        const authStatus = await authService.checkAuth();
+        console.log("Statut d'authentification:", authStatus);
+
+        if (authStatus.authenticated) {
+          console.log(
+            "Utilisateur authentifié, redirection vers /questions-list"
+          );
+          router.push("/questions-list");
+        } else {
+          console.log("Utilisateur non authentifié");
+        }
+      } catch (error) {
+        console.error(
+          "Erreur lors de la vérification d'authentification:",
+          error
+        );
       }
     };
     checkAuth();
@@ -181,6 +197,12 @@ export default function LoginModerator() {
           </Button>
         </div>
       </form>
+      <Link
+        href="/moderator/forgot-password"
+        className="text-blue-400 hover:text-blue-500 hover:cursor-pointer"
+      >
+        Mot de passe oublié ?
+      </Link>
     </div>
   );
 }

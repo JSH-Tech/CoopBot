@@ -64,20 +64,19 @@ async function main() {
   const hashedPassword = await bcrypt.hash("admin123", saltRounds);
   
   console.log("Créer les utilisateurs modérateurs...");
-  console.log("Mot de passe pour admin@chatbot.com: admin123");
 
   // 1. Créer des utilisateurs modérateurs
   const moderateur = await prisma.utilisateur.upsert({
-    where: { email: "admin@chatbot.com" },
+    where: { email: "jabirkagone6@gmail.com" },
     update: {
-      mot_de_passe: hashedPassword // Mettre à jour le mot de passe si l'utilisateur existe déjà
+      mot_de_passe: hashedPassword, // Mettre à jour le mot de passe si l'utilisateur existe déjà
     },
     create: {
       nom: "Admin Principal",
-      email: "admin@chatbot.com",
+      email: "jabirkagone6@gmail.com",
       mot_de_passe: hashedPassword,
       role: "moderateur",
-      date_derniere_connexion: new Date()
+      date_derniere_connexion: new Date(),
     },
   });
 

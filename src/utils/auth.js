@@ -3,7 +3,7 @@ import { verify } from "jsonwebtoken";
 
 // Définition de la clé secrète JWT
 const JWT_SECRET =
-  process.env.JWT_SECRET || "une-cle-secrete-tres-tres-longue-pour-la-securite";
+  process.env.JWT_SECRET || "cle_secret_par_defaut";
 
 // Fonction pour récupérer l'utilisateur authentifié à partir du token
 export function getAuthUser() {
