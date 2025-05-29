@@ -5,7 +5,7 @@ import { verify } from "jsonwebtoken";
 // Définition des routes protégées et des routes d'authentification
 const protectedRoutes = ["/questions-list", "/add-question"];
 
-const authRoutes = ["/login-moderator"];
+const authRoutes = ["/"];
 
 // Vérification de la présence de la variable d'environnement JWT_SECRET
 if (!process.env.JWT_SECRET) {
@@ -26,7 +26,7 @@ export function middleware(request) {
   // Redirection vers la page de connexion si le token est manquant ou invalide
   if (isProtectedRoute) {
     if (!token) {
-      return NextResponse.redirect(new URL("/login-moderator", request.url));
+      return NextResponse.redirect(new URL("/", request.url));
     }
 
     try {
@@ -34,7 +34,7 @@ export function middleware(request) {
       return NextResponse.next();
     } catch (error) {
       console.error("Token verification failed:", error.message);
-      return NextResponse.redirect(new URL("/login-moderator", request.url));
+      return NextResponse.redirect(new URL("/", request.url));
     }
   }
 
@@ -62,6 +62,8 @@ export const config = {
   matcher: [
     "/questions-list/:path*",
     "/add-question/:path*",
-    "/login-moderator/:path*",
+    "/moderator/reset-password/:path*",
+    "/moderator/verify-code/:path*",
+    "/moderator/forgot-password/:path*",
   ],
 };

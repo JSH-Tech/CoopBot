@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import Button from "@/components/Button";
 import { useRouter } from "next/navigation";
 import authService from "@/services/authService";
+import Link from "next/link";
 
 export default function LoginModerator() {
   const router = useRouter();
@@ -181,6 +182,12 @@ export default function LoginModerator() {
           </Button>
         </div>
       </form>
+      <Link
+        href="/moderator/forgot-password"
+        className="text-blue-400 hover:text-blue-500 hover:cursor-pointer"
+      >
+        Mot de passe oublié ?
+      </Link>
     </div>
   );
 }
