@@ -98,13 +98,19 @@ export async function POST(request) {
       { message: "Connexion réussie", user: userWithoutPassword },
       { status: 200 }
     );
-    response.cookies.set("moderator_token", token, {
+
+    // Configurer le cookie avec des options appropriées
+    response.cookies.set({
+      name: "moderator_token",
+      value: token,
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
-      maxAge: 60 * 60 * 4,
+      maxAge: 60 * 60 * 4, // 4 heures en secondes
       path: "/",
     });
+
+    console.log("Cookie set successfully");
     return response;
   } catch (error) {
     console.error("Error logging in:", error);
@@ -119,16 +125,44 @@ export async function POST(request) {
 
 // GET: Vérifier l'authentification via le token en cookie
 export async function GET() {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("moderator_token")?.value;
-  if (!token) {
-    return NextResponse.json({ authenticated: false }, { status: 401 });
-  }
   try {
-    const decoded = verify(token, process.env.JWT_SECRET);
-    return NextResponse.json({ authenticated: true, user: decoded });
+    const cookieStore = cookies();
+    const token = cookieStore.get("moderator_token")?.value;
+
+    // Log pour déboguer
+    console.log("GET /api/moderator/login - Token présent:", !!token);
+
+    if (!token) {
+      // Retourne une réponse correctement formatée même en cas d'échec
+      return NextResponse.json(
+        { authenticated: false, message: "No token found" },
+        { status: 401 }
+      );
+    }
+
+    try {
+      const decoded = verify(token, process.env.JWT_SECRET);
+      console.log("Token verified successfully");
+
+      // Retourner une réponse avec les données utilisateur et statut 200
+      return NextResponse.json(
+        { authenticated: true, user: decoded },
+        { status: 200 }
+      );
+    } catch (error) {
+      console.error("Error verifying token:", error);
+
+      // Retourner une réponse d'erreur bien formatée
+      return NextResponse.json(
+        { authenticated: false, message: "Invalid token" },
+        { status: 401 }
+      );
+    }
   } catch (error) {
-    console.error("Error verifying token:", error);
-    return NextResponse.json({ authenticated: false }, { status: 401 });
+    console.error("Unexpected error in GET /api/moderator/login:", error);
+    return NextResponse.json(
+      { authenticated: false, message: "Server error" },
+      { status: 500 }
+    );
   }
 }

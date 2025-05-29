@@ -16,9 +16,24 @@ export default function LoginModerator() {
   useEffect(() => {
     // Vérifier si l'utilisateur est déjà connecté
     const checkAuth = async () => {
-      const authStatus = await authService.checkAuth();
-      if (authStatus.authenticated) {
-        router.push("/questions-list");
+      try {
+        console.log("Vérification de l'authentification...");
+        const authStatus = await authService.checkAuth();
+        console.log("Statut d'authentification:", authStatus);
+
+        if (authStatus.authenticated) {
+          console.log(
+            "Utilisateur authentifié, redirection vers /questions-list"
+          );
+          router.push("/questions-list");
+        } else {
+          console.log("Utilisateur non authentifié");
+        }
+      } catch (error) {
+        console.error(
+          "Erreur lors de la vérification d'authentification:",
+          error
+        );
       }
     };
     checkAuth();

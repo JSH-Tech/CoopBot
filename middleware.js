@@ -16,7 +16,13 @@ if (!process.env.JWT_SECRET) {
 export function middleware(request) {
   const { pathname } = request.nextUrl;
 
+  // Ne pas intercepter les routes API
+  if (pathname.startsWith("/api/")) {
+    return NextResponse.next();
+  }
+
   const token = request.cookies.get("moderator_token")?.value;
+  console.log(`Middleware - Route: ${pathname}, Token présent: ${!!token}`);
 
   // Vérification si la route est protégée
   const isProtectedRoute = protectedRoutes.some(
@@ -26,14 +32,17 @@ export function middleware(request) {
   // Redirection vers la page de connexion si le token est manquant ou invalide
   if (isProtectedRoute) {
     if (!token) {
+      console.log(`Accès refusé à ${pathname} - Pas de token`);
       return NextResponse.redirect(new URL("/", request.url));
     }
 
     try {
       verify(token, process.env.JWT_SECRET);
+      console.log(`Accès autorisé à ${pathname} - Token valide`);
       return NextResponse.next();
     } catch (error) {
       console.error("Token verification failed:", error.message);
+      console.log(`Accès refusé à ${pathname} - Token invalide`);
       return NextResponse.redirect(new URL("/", request.url));
     }
   }
@@ -60,6 +69,7 @@ export function middleware(request) {
 // Configuration des routes correspondantes au middleware
 export const config = {
   matcher: [
+    "/((?!api|_next/static|_next/image|favicon.ico).*)",
     "/questions-list/:path*",
     "/add-question/:path*",
     "/moderator/reset-password/:path*",

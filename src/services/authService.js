@@ -8,22 +8,31 @@ const authService = {
         credentials: "include", // Important for cookies
       });
 
-      if (!response.ok) {
-        return { authenticated: false };
-      }
-
-      // Utiliser response.text() et essayer de parser ensuite
+      // On récupère d'abord le texte de la réponse
       const textData = await response.text();
-      let data;
+      console.log("Auth check response:", textData);
 
-      try {
-        data = JSON.parse(textData);
-      } catch {
-        console.error("Invalid JSON response from server");
+      // Si la réponse est vide, on retourne non authentifié
+      if (!textData || textData.trim() === "") {
+        console.error("Empty response from server");
         return { authenticated: false };
       }
 
-      return { authenticated: true, user: data.user };
+      // On essaie de parser le JSON
+      try {
+        const data = JSON.parse(textData);
+
+        // Si le status n'est pas OK mais qu'on a un JSON valide, on vérifie le statut d'authentification
+        if (!response.ok) {
+          console.log("Response not OK but parsed successfully:", data);
+          return { authenticated: false };
+        }
+
+        return { authenticated: data.authenticated, user: data.user };
+      } catch (e) {
+        console.error("Invalid JSON response from server:", e);
+        return { authenticated: false };
+      }
     } catch (error) {
       console.error("Error checking authentication:", error);
       return { authenticated: false };
