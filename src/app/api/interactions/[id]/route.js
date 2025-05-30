@@ -3,8 +3,8 @@ import { NextResponse } from "next/server";
 
 const prisma = new PrismaClient();
 
-export async function DELETE(req, { params }) {
-  const { id } = params;
+export async function DELETE(req, context) {
+  const { id } = await context.params;
 
   if (!id || isNaN(id)) {
     return NextResponse.json({ error: "ID invalide" }, { status: 400 });
