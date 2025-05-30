@@ -54,26 +54,28 @@ export default function MenuModerateur({ isLoginPage = false }) {
         <LaCiteLogo />
 
         {/* Burger Menu Icon - only visible on small screens */}
-        <button
-          className="md:hidden focus:outline-none shadow p-2 rounded hover:cursor-pointer"
-          onClick={toggleMenu}
-          aria-label="Toggle menu"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth="1.5"
-            stroke="currentColor"
-            className="w-6 h-6"
+        {!isLoginPage && (
+          <button
+            className="md:hidden focus:outline-none shadow p-2 rounded hover:cursor-pointer"
+            onClick={toggleMenu}
+            aria-label="Toggle menu"
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M3.75 9h16.5m-16.5 6.75h16.5"
-            />
-          </svg>
-        </button>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth="1.5"
+              stroke="currentColor"
+              className="w-6 h-6"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M3.75 9h16.5m-16.5 6.75h16.5"
+              />
+            </svg>
+          </button>
+        )}
 
         {/* Desktop Navigation - hidden on small screens */}
         <nav className="hidden md:flex w-full p-4 items-center">
@@ -111,21 +113,20 @@ export default function MenuModerateur({ isLoginPage = false }) {
       <div className={`md:hidden ${isMenuOpen ? "block" : "hidden"} mt-4`}>
         <nav className="flex flex-col p-4 absolute right-2 rounded-lg bg-white shadow w-fit">
           <div className="flex flex-col gap-4">
-            {!isLoginPage &&
-              links.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`font-medium hover:cursor-pointer hover:opacity-50 px-2 py-1 rounded transition-all duration-200 ${
-                    pathname === link.href
-                      ? "text-blue-500 border border-blue-400"
-                      : "text-gray-700 hover:underline"
-                  }`}
-                  onClick={() => setIsMenuOpen(false)} // Close menu when link is clicked
-                >
-                  {link.label}
-                </Link>
-              ))}
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`font-medium hover:cursor-pointer hover:opacity-50 px-2 py-1 rounded transition-all duration-200 ${
+                  pathname === link.href
+                    ? "text-blue-500 border border-blue-400"
+                    : "text-gray-700 hover:underline"
+                }`}
+                onClick={() => setIsMenuOpen(false)} // Close menu when link is clicked
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
 
           {isAuthenticated && (
