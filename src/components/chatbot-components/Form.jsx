@@ -15,21 +15,40 @@ const Formulaire = ({ isSessionActive }) => {
     email: "",
   });
 
+  // État pour vérifier si le composant est monté côté client
+  const [isClient, setIsClient] = useState(false);
+
+  // Utilisé pour s'assurer que le composant est monté côté client avant de vérifier la session
   useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  // Vérifie si une session est active et si des données utilisateur existent dans le localStorage
+  useEffect(() => {
+    // Si le composant n'est pas monté côté client, ne rien faire
+    if (!isClient) return;
+    // Vérifie si une session est active
     if (isSessionActive) {
       const userData = localStorage.getItem("chatbot_user_data");
-      if (userData) {
+      // Affiche le chat SEULEMENT si userData existe et n'est pas vide
+      if (userData && Object.keys(JSON.parse(userData)).length > 0) {
         setFormData(JSON.parse(userData));
         setShowChat(true);
+      } else {
+        // Affiche le formulaire si pas de userData
+        setShowChat(false);
       }
+    } else {
+      // Affiche le formulaire si pas de session
+      setShowChat(false);
     }
-  }, [isSessionActive]);
+  }, [isSessionActive, isClient]);
 
   const handleShowChat = () => {
     const tempUserData = {
       id: `${Date.now()}`,
-      name: "Aucun",
-      email: "Aucun",
+      name: "Annonyme",
+      email: "Annonyme",
       programme: "Aucun",
       session: "Aucun",
     };
@@ -92,7 +111,7 @@ const Formulaire = ({ isSessionActive }) => {
     if (!response.ok) {
       throw new Error(
         userData?.error ||
-          "Erreur lors de l'enregistrement des données utilisateur"
+        "Erreur lors de l'enregistrement des données utilisateur"
       );
     }
 
@@ -184,11 +203,10 @@ const Formulaire = ({ isSessionActive }) => {
                 type="email"
                 name="email"
                 placeholder="Courriel"
-                className={`w-full h-10 rounded-full border ${
-                  formData.email && !validateEmail(formData.email)
-                    ? "border-red-500 focus:border-red-500 focus:ring-red-500"
-                    : "border-gray-400 focus:border-blue-400 focus:ring-blue-400"
-                } pl-2.5 mb-2.5 text-center focus:outline-none focus:ring-1`}
+                className={`w-full h-10 rounded-full border ${formData.email && !validateEmail(formData.email)
+                  ? "border-red-500 focus:border-red-500 focus:ring-red-500"
+                  : "border-gray-400 focus:border-blue-400 focus:ring-blue-400"
+                  } pl-2.5 mb-2.5 text-center focus:outline-none focus:ring-1`}
                 value={formData.email}
                 onChange={handleChange}
               />
