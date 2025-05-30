@@ -1,7 +1,8 @@
 "use client";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import LaCiteLogo from "@/components/LaCiteLogo";
+import MenuModerateur from "@/components/menu/MenuModerateur";
+import Link from "next/link";
 
 export default function VerifyCodePage() {
   const router = useRouter();
@@ -87,11 +88,12 @@ export default function VerifyCodePage() {
   };
 
   return (
+    <div>
+      <MenuModerateur showLinks={false} />
+      <Link href="/" className="p-4  text-blue-600">
+        ← Annuler
+      </Link>
     <div className="min-h-screen flex flex-col items-center p-8">
-      <div className="self-start">
-        <LaCiteLogo />
-      </div>
-
       <div className="mt-10 bg-white border border-gray-300 rounded-xl shadow p-10 w-full max-w-lg">
         <h2 className="text-xl font-semibold text-center mb-6">
           Vérification du code
@@ -134,7 +136,7 @@ export default function VerifyCodePage() {
           <div className="flex justify-end">
             <button
               type="submit"
-              className="bg-green-500 text-white px-4 py-2 rounded-full"
+              className="bg-green-500 text-white px-4 py-2 rounded-full hover:cursor-pointer"
               disabled={loading || countdown === 0}
             >
               {loading ? (
@@ -149,6 +151,7 @@ export default function VerifyCodePage() {
           </div>
         </form>
       </div>
+    </div>
     </div>
   );
 }

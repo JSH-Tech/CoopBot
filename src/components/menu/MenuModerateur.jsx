@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import authService from "@/services/authService";
 import LaCiteLogo from "../LaCiteLogo";
 
-export default function MenuModerateur({ isLoginPage = false }) {
+export default function MenuModerateur({ showLinks = true }) {
   const pathname = usePathname();
   const router = useRouter();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -54,7 +54,7 @@ export default function MenuModerateur({ isLoginPage = false }) {
         <LaCiteLogo />
 
         {/* Burger Menu Icon - only visible on small screens */}
-        {!isLoginPage && (
+        {showLinks ? (
           <button
             className="md:hidden focus:outline-none shadow p-2 rounded hover:cursor-pointer"
             onClick={toggleMenu}
@@ -75,25 +75,28 @@ export default function MenuModerateur({ isLoginPage = false }) {
               />
             </svg>
           </button>
+        ) : (
+          ""
         )}
 
         {/* Desktop Navigation - hidden on small screens */}
         <nav className="hidden md:flex w-full p-4 items-center">
           <div className="flex gap-6">
-            {!isLoginPage &&
-              links.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`font-medium hover:cursor-pointer hover:opacity-50 px-2 py-1 rounded transition-all duration-200 ${
-                    pathname === link.href
-                      ? "text-blue-500 border border-blue-400"
-                      : "text-gray-700 hover:underline"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
+            {showLinks
+              ? links.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={`font-medium hover:cursor-pointer hover:opacity-50 px-2 py-1 rounded transition-all duration-200 ${
+                      pathname === link.href
+                        ? "text-blue-500 border border-blue-400"
+                        : "text-gray-700 hover:underline"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                ))
+              : ""}
           </div>
 
           {isAuthenticated && (

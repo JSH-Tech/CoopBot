@@ -110,7 +110,7 @@ export default function LoginModerator() {
 
   return (
     <div>
-      <MenuModerateur isLoginPage={true}/>
+      <MenuModerateur showLinks={false}/>
       <div className="flex justify-center items-center">
         <div className="bg-white rounded-xl p-5 w-full max-w-lg md:shadow">
           <h1 className="text-2xl text-center font-semibold mb-6 mt-4">FAQ</h1>

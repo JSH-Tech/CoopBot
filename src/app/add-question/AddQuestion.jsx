@@ -7,15 +7,15 @@ const AddQuestion = () => {
   const router = useRouter();
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
-  const [category, setCategory] = useState("generale");
+  const [category, setCategory] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!question.trim() || !answer.trim()) {
-      setError("La question et la réponse sont requises");
+    if (!question.trim() || !answer.trim() || !category.trim()) {
+      setError("La question, la réponse et la catégorie sont requises");
       return;
     }
 
@@ -87,19 +87,14 @@ const AddQuestion = () => {
             >
               Catégorie
             </label>
-            <select
+            <input
+              type="text"
               id="category"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
+              placeholder="Saisissez la catégorie de votre question..."
               className="bg-white border border-gray-300 rounded-xl shadow p-2 w-full focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500"
-            >
-              <option value="GENERALE">GENERALE</option>
-              <option value="ADMISSION">ADMISSION</option>
-              <option value="COURS">COURS</option>
-              <option value="CAMPUS">CAMPUS</option>
-              <option value="SERVICES">SERVICES</option>
-              <option value="COOP">COOP</option>
-            </select>
+            />
           </div>
 
           {/*Champ pour saisir les questions */}

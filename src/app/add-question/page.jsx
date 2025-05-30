@@ -11,7 +11,7 @@ const AddQuestionPage = () => {
       {/* Barre de navigation */}
       <MenuModerateur />
       <div className="flex-1 flex flex-col justify-center items-center pt-8 text-gray-700">
-        <div className="w-full max-w-4xl px-4">
+        <div className="w-full px-4">
           <Link
             href="/questions-list"
             className="text-blue-600 mb-6 inline-block"

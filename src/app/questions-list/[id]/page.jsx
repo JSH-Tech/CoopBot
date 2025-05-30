@@ -183,7 +183,7 @@ export default function DetailsQuestionPage() {
               <h3 className="text-lg font-medium mb-4">Question</h3>
               {isEditing ? (
                 <textarea
-                  className="w-full p-3 rounded border mb-4"
+                  className="w-full p-3 rounded border mb-4  border-gray-300 focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500"
                   value={editedQuestion}
                   onChange={(e) => setEditedQuestion(e.target.value)}
                   rows={3}
@@ -197,7 +197,7 @@ export default function DetailsQuestionPage() {
               <h3 className="text-lg font-medium mb-4">Réponse</h3>
               {isEditing ? (
                 <textarea
-                  className="w-full p-3 rounded border mb-4"
+                  className="w-full p-3 rounded border mb-4  border-gray-300 focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500"
                   value={editedResponse}
                   onChange={(e) => setEditedResponse(e.target.value)}
                   rows={5}
@@ -212,7 +212,7 @@ export default function DetailsQuestionPage() {
               {isEditing ? (
                 <input
                   type="text"
-                  className="w-full p-3 rounded border"
+                  className="w-full p-3 rounded border border-gray-300 focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500"
                   value={editedCategory}
                   onChange={(e) => setEditedCategory(e.target.value)}
                 />
@@ -228,14 +228,14 @@ export default function DetailsQuestionPage() {
                 <>
                   <button
                     onClick={handleCancel}
-                    className="bg-gray-400 text-white px-4 py-2 rounded-2xl"
+                    className="bg-gray-700 text-white px-4 py-2 rounded-2xl hover:cursor-pointer"
                   >
                     Annuler
                   </button>
                   <button
                     onClick={handleSave}
                     disabled={!hasChanged || loading}
-                    className="bg-green-500 text-white px-4 py-2 rounded-2xl disabled:opacity-50 flex items-center"
+                    className="bg-green-600 text-white px-4 py-2 rounded-2xl disabled:opacity-50 flex items-center hover:cursor-pointer"
                   >
                     {loading ? (
                       <>

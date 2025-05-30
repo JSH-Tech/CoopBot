@@ -58,13 +58,13 @@ export const showConfirmation = (message, onConfirm) => {
           onConfirm();
           toast.dismiss();
         }}
-        className="bg-green-500 text-white px-3 py-1 rounded mr-2 mt-2"
+        className="bg-green-500 text-white px-3 py-1 rounded mr-2 mt-2 hover:cursor-pointer"
       >
         Confirmer
       </button>
       <button
         onClick={() => toast.dismiss()}
-        className="bg-red-500 text-white px-3 py-1 rounded mt-2"
+        className="bg-red-500 text-white px-3 py-1 rounded mt-2 hover:cursor-pointer"
       >
         Annuler
       </button>

@@ -3,7 +3,7 @@ import { verify } from "jsonwebtoken";
 
 // Importation des modules nécessaires
 // Définition des routes protégées et des routes d'authentification
-const protectedRoutes = ["/questions-list", "/add-question"];
+const protectedRoutes = ["/questions-list", "/add-question", "/dashboard"];
 
 const authRoutes = ["/"];
 

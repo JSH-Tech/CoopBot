@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import LaCiteLogo from "@/components/LaCiteLogo";
+import MenuModerateur from "@/components/menu/MenuModerateur";
+import Link from "next/link";
 
 export default function ForgotPasswordPage() {
   const router = useRouter();
@@ -57,59 +58,62 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center p-8">
-      <div className="self-start">
-        <LaCiteLogo />
-      </div>
+    <div>
+      <MenuModerateur showLinks={false}/>
+      <Link href="/" className="p-4  text-blue-600">
+        ← Annuler
+      </Link>
 
-      <div className="mt-10 bg-white border border-gray-300 rounded-xl shadow p-10 w-full max-w-lg">
-        <h2 className="text-xl font-semibold text-center mb-6">
-          Réinitialiser votre mot de passe
-        </h2>
+      <div className="min-h-screen flex flex-col items-center p-2">
+        <div className="mt-10 bg-white border border-gray-300 rounded-xl shadow p-4 w-full max-w-lg">
+          <h2 className="text-xl font-semibold text-center mb-6">
+            Réinitialiser votre mot de passe
+          </h2>
 
-        {error && (
-          <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
-            {error}
-          </div>
-        )}
+          {error && (
+            <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+              {error}
+            </div>
+          )}
 
-        {message && (
-          <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
-            {message}
-          </div>
-        )}
+          {message && (
+            <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+              {message}
+            </div>
+          )}
 
-        <form className="flex flex-col space-y-4" onSubmit={handleSubmit}>
-          <p className="text-gray-600 mb-4">
-            Entrez votre adresse email pour recevoir un code de vérification
-          </p>
+          <form className="flex flex-col space-y-4" onSubmit={handleSubmit}>
+            <p className="text-gray-600 mb-4">
+              Entrez votre adresse email pour recevoir un code de vérification
+            </p>
 
-          <input
-            type="email"
-            placeholder="Courriel"
-            className="p-3 rounded-full border border-gray-300 focus:outline-none focus:ring focus:ring-green-500"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
+            <input
+              type="email"
+              placeholder="Courriel"
+              className="p-3 rounded-full border border-gray-300 focus:outline-none focus:ring focus:ring-green-500"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
 
-          <div className="flex justify-end">
-            <button
-              type="submit"
-              className="bg-green-500 text-white px-4 py-2 rounded-full"
-              disabled={loading}
-            >
-              {loading ? (
-                <>
-                  <span className="inline-block animate-spin h-4 w-4 border-t-2 border-b-2 border-white rounded-full mr-2"></span>
-                  Envoi en cours...
-                </>
-              ) : (
-                "Envoyer le code"
-              )}
-            </button>
-          </div>
-        </form>
+            <div className="flex justify-end">
+              <button
+                type="submit"
+                className="bg-green-500 text-white px-4 py-2 rounded-full hover:cursor-pointer"
+                disabled={loading}
+              >
+                {loading ? (
+                  <>
+                    <span className="inline-block animate-spin h-4 w-4 border-t-2 border-b-2 border-white rounded-full mr-2"></span>
+                    Envoi en cours...
+                  </>
+                ) : (
+                  "Envoyer le code"
+                )}
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   );
