@@ -158,8 +158,8 @@ const Chat = ({ userData }) => {
 
   // Rendu de l'interface utilisateur du chat
   return (
-    <div className="flex flex-col h-full bg-white">
-      <div className="flex-1 space-y-2 p-2 overflow-y-auto">
+    <div className="flex flex-col bg-white">
+      <div className="h-[22.4rem] space-y-2 p-2 overflow-y-auto">
         {messages.map((msg, index) =>
           msg.from === "bot" ? (
             <div key={index} className="flex w-full justify-start">

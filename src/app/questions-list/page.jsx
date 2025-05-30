@@ -6,7 +6,7 @@ import MenuModerateur from "@/components/menu/MenuModerateur";
 
 const QuestionsListPage = () => {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col text-gray-700">
       {/* Barre de navigation */}
       <MenuModerateur />
 

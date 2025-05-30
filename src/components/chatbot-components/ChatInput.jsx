@@ -12,9 +12,9 @@ export default function ChatInput({
   };
 
   return (
-    <div className="w-full h-16 border border-gray-300 rounded px-3 py-1.5 flex items-center justify-between bg-white">
+    <div className="w-full h-16 border border-gray-300 rounded px-2 py-1.5 flex gap-2 items-center justify-between bg-white">
       {/* Champ de texte */}
-      <div className="flex items-center bg-white border border-gray-300 rounded-full px-5 py-1.5 mr-2 h-10 max-w-[350px] w-full">
+      <div className="flex items-center w-full bg-white border border-gray-300 rounded-full px-2 py-1.5 h-10">
         <input
           type="text"
           placeholder={

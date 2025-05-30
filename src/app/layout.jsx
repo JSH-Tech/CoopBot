@@ -27,7 +27,7 @@ export default function RootLayout({ children }) {
         className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen`}
       >
         <div className="flex-1">{children}</div>
-        <div className="fixed bottom-2 right-2 z-50">
+        <div className="fixed bottom-4 right-4 z-50">
           <Chatbot />
         </div>
         <ToastContainer

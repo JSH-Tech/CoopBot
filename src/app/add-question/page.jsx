@@ -10,14 +10,7 @@ const AddQuestionPage = () => {
     <div className="min-h-screen flex flex-col">
       {/* Barre de navigation */}
       <MenuModerateur />
-      <div className="w-full bg-white">
-        <div className="container mx-auto px-4 py-4 flex items-center">
-          <div className="flex items-center space-x-4">
-            <LaCiteLogo />
-          </div>
-        </div>
-      </div>
-      <div className="flex-1 flex flex-col justify-center items-center pt-8">
+      <div className="flex-1 flex flex-col justify-center items-center pt-8 text-gray-700">
         <div className="w-full max-w-4xl px-4">
           <Link
             href="/questions-list"

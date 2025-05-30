@@ -157,9 +157,6 @@ export default function DetailsQuestionPage() {
   if (error) {
     return (
       <div className="min-h-screen flex flex-col items-center p-8 space-y-6 bg-white">
-        <div className="self-start">
-          <LaCiteLogo />
-        </div>
         <Link href="/questions-list" className="self-start text-blue-600">
           ← Retour à la liste
         </Link>
@@ -172,13 +169,6 @@ export default function DetailsQuestionPage() {
     <div className="min-h-screen flex flex-col">
       {/* Barre de navigation */}
       <MenuModerateur />
-      <div className="w-full bg-white shadow-sm">
-        <div className="container mx-auto px-4 py-4 flex items-center">
-          <div className="flex items-center space-x-4">
-            <LaCiteLogo />
-          </div>
-        </div>
-      </div>
       <div className="flex-1 flex flex-col items-center p-8 space-y-6 bg-white">
         {/* Lien retour */}
         <Link href="/questions-list" className="self-start text-blue-600">
@@ -233,19 +223,19 @@ export default function DetailsQuestionPage() {
               )}
             </div>
 
-            <div className="flex flex-wrap justify-center items-center gap-4 mt-6">
+            <div className="flex flex-wrap justify-end items-center gap-4 mt-6">
               {isEditing ? (
                 <>
                   <button
                     onClick={handleCancel}
-                    className="bg-gray-400 text-white px-4 py-2 rounded"
+                    className="bg-gray-400 text-white px-4 py-2 rounded-2xl"
                   >
                     Annuler
                   </button>
                   <button
                     onClick={handleSave}
                     disabled={!hasChanged || loading}
-                    className="bg-green-500 text-white px-4 py-2 rounded disabled:opacity-50 flex items-center"
+                    className="bg-green-500 text-white px-4 py-2 rounded-2xl disabled:opacity-50 flex items-center"
                   >
                     {loading ? (
                       <>
@@ -262,14 +252,14 @@ export default function DetailsQuestionPage() {
                   <button
                     onClick={handleDelete}
                     disabled={loading}
-                    className="bg-red-500 text-white px-4 py-2 rounded disabled:opacity-50 hover:cursor-pointer"
+                    className="bg-red-500 text-white px-4 py-2 rounded-2xl disabled:opacity-50 hover:cursor-pointer"
                   >
                     Supprimer
                   </button>
                   <button
                     onClick={handleEdit}
                     disabled={loading}
-                    className="bg-blue-500 text-white px-4 py-2 rounded disabled:opacity-50 hover:cursor-pointer"
+                    className="bg-blue-500 text-white px-4 py-2 rounded-2xl disabled:opacity-50 hover:cursor-pointer"
                   >
                     Modifier
                   </button>
