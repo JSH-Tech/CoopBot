@@ -5,6 +5,7 @@ intents:
 - au_revoir
 - affirmer
 - nier
+- remercier
 - humeur_bonne
 - humeur_mauvaise
 - defier_bot

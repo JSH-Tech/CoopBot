@@ -67,13 +67,13 @@ async function main() {
 
   // 1. Créer des utilisateurs modérateurs
   const moderateur = await prisma.utilisateur.upsert({
-    where: { email: "jabirkagone6@gmail.com" },
+    where: { email: "josueabots@gmail.com" },
     update: {
       mot_de_passe: hashedPassword, // Mettre à jour le mot de passe si l'utilisateur existe déjà
     },
     create: {
       nom: "Admin Principal",
-      email: "jabirkagone6@gmail.com",
+      email: "josueabots@gmail.com",
       mot_de_passe: hashedPassword,
       role: "moderateur",
       date_derniere_connexion: new Date(),
