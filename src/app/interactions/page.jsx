@@ -2,20 +2,14 @@
 import React from "react";
 import InteractionTable from "@/components/moderator/InteractionTable";
 import MenuModerateur from "@/components/menu/MenuModerateur";
-import LaCiteLogo from "@/components/LaCiteLogo";
+
+
 
 const InteractionsPage = () => {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col text-gray-700">
       {/* Barre de navigation */}
       <MenuModerateur />
-      <div className="w-full">
-        <div className="mx-auto px-4 py-4 flex items-center">
-          <div className="flex items-center space-x-4">
-            <LaCiteLogo />
-          </div>
-        </div>
-      </div>
 
       {/* Contenu principal */}
       <div className="flex-1 container mx-auto px-4 py-8">

@@ -1,7 +1,8 @@
 "use client";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import LaCiteLogo from "@/components/LaCiteLogo";
+import MenuModerateur from "@/components/menu/MenuModerateur";
+import Link from "next/link";
 
 export default function VerifyCodePage() {
   const router = useRouter();
@@ -71,7 +72,9 @@ export default function VerifyCodePage() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || "Erreur lors de la vérification du code");
+        setError(data.error || "Erreur lors de la vérification du code");
+        setLoading(false);
+        return;
       }
 
       // Rediriger vers la page de réinitialisation du mot de passe avec le nouveau token
@@ -79,75 +82,76 @@ export default function VerifyCodePage() {
         `/moderator/reset-password?token=${encodeURIComponent(data.token)}`
       );
     } catch (err) {
-      console.error("Error verifying code:", err);
-      setError(err.message);
+      setError("Une erreur s'est produite. Veuillez réessayer.");
+      console.error("Erreur:", err);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center p-8">
-      <div className="self-start">
-        <LaCiteLogo />
-      </div>
+    <div>
+      <MenuModerateur showLinks={false} />
+      <Link href="/" className="p-4  text-blue-600">
+        ← Annuler
+      </Link>
+      <div className="min-h-screen flex flex-col items-center p-8">
+        <div className="mt-10 bg-white border border-gray-300 rounded-xl shadow p-10 w-full max-w-lg">
+          <h2 className="text-xl font-semibold text-center mb-6">
+            Vérification du code
+          </h2>
 
-      <div className="mt-10 bg-white border border-gray-300 rounded-xl shadow p-10 w-full max-w-lg">
-        <h2 className="text-xl font-semibold text-center mb-6">
-          Vérification du code
-        </h2>
+          {error && (
+            <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+              {error}
+            </div>
+          )}
 
-        {error && (
-          <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
-            {error}
-          </div>
-        )}
+          <form className="flex flex-col space-y-4" onSubmit={handleSubmit}>
+            <p className="text-gray-600 mb-4">
+              Veuillez entrer le code à 6 chiffres envoyé à votre adresse email
+            </p>
 
-        <form className="flex flex-col space-y-4" onSubmit={handleSubmit}>
-          <p className="text-gray-600 mb-4">
-            Veuillez entrer le code à 6 chiffres envoyé à votre adresse email
-          </p>
+            <div className="text-center font-medium text-lg mb-4">
+              <span
+                className={countdown < 60 ? "text-red-500" : "text-green-500"}
+              >
+                {`Temps restant ${formatTime(countdown)}`}
+              </span>
+            </div>
 
-          <div className="text-center font-medium text-lg mb-4">
-            Temps restant:{" "}
-            <span
-              className={countdown < 60 ? "text-red-500" : "text-green-500"}
-            >
-              {formatTime(countdown)}
-            </span>
-          </div>
+            <input
+              type="text"
+              placeholder="Code à 6 chiffres"
+              className="p-3 rounded-full border border-gray-300 focus:outline-none focus:ring focus:ring-green-500 text-center text-xl tracking-widest"
+              value={verificationCode}
+              onChange={(e) => {
+                // Permettre uniquement les chiffres et limiter à 6 caractères
+                const value = e.target.value.replace(/[^\d]/g, "").slice(0, 6);
+                setVerificationCode(value);
+              }}
+              maxLength="6"
+              required
+            />
 
-          <input
-            type="text"
-            placeholder="Code à 6 chiffres"
-            className="p-3 rounded-full border border-gray-300 focus:outline-none focus:ring focus:ring-green-500 text-center text-xl tracking-widest"
-            value={verificationCode}
-            onChange={(e) => {
-              // Permettre uniquement les chiffres et limiter à 6 caractères
-              const value = e.target.value.replace(/[^\d]/g, "").slice(0, 6);
-              setVerificationCode(value);
-            }}
-            maxLength="6"
-            required
-          />
-
-          <div className="flex justify-end">
-            <button
-              type="submit"
-              className="bg-green-500 text-white px-4 py-2 rounded-full"
-              disabled={loading || countdown === 0}
-            >
-              {loading ? (
-                <>
-                  <span className="inline-block animate-spin h-4 w-4 border-t-2 border-b-2 border-white rounded-full mr-2"></span>
-                  Vérification...
-                </>
-              ) : (
-                "Vérifier le code"
-              )}
-            </button>
-          </div>
-        </form>
+            <div className="flex justify-end">
+              <button
+                type="submit"
+                className="bg-green-500 text-white px-4 py-2 rounded-full hover:cursor-pointer"
+                disabled={loading || countdown === 0}
+              >
+                {loading ? (
+                  <>
+                    <span className="inline-block animate-spin h-4 w-4 border-t-2 border-b-2 border-white rounded-full mr-2"></span>
+                    Vérification...
+                  </>
+                ) : (
+                  "Vérifier le code"
+                )}
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   );

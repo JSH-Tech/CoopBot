@@ -1,70 +1,40 @@
-// Service for handling authentication-related functionality
+// Service d'authentification
 const authService = {
-  // Check if the user is authenticated
   async checkAuth() {
-    try {
-      const response = await fetch("/api/moderator/login", {
-        method: "GET",
-        credentials: "include", // Important for cookies
-      });
+    const response = await fetch("/api/moderator/login", {
+      method: "GET",
+      credentials: "include",
+    });
 
-      // On récupère d'abord le texte de la réponse
-      const textData = await response.text();
-      console.log("Auth check response:", textData);
+    const textData = await response.text();
 
-      // Si la réponse est vide, on retourne non authentifié
-      if (!textData || textData.trim() === "") {
-        console.error("Empty response from server");
-        return { authenticated: false };
-      }
-
-      // On essaie de parser le JSON
-      try {
-        const data = JSON.parse(textData);
-
-        // Si le status n'est pas OK mais qu'on a un JSON valide, on vérifie le statut d'authentification
-        if (!response.ok) {
-          console.log("Response not OK but parsed successfully:", data);
-          return { authenticated: false };
-        }
-
-        return { authenticated: data.authenticated, user: data.user };
-      } catch (e) {
-        console.error("Invalid JSON response from server:", e);
-        return { authenticated: false };
-      }
-    } catch (error) {
-      console.error("Error checking authentication:", error);
+    if (!textData || textData.trim() === "") {
       return { authenticated: false };
     }
-  },
-  // Handle user logout
-  async logout() {
-    try {
-      const response = await fetch("/api/moderator/logout", {
-        method: "POST",
-        credentials: "include",
-      });
 
-      if (!response.ok) {
-        // Essayer de récupérer les informations d'erreur
-        try {
-          const textData = await response.text();
-          if (textData) {
-            const errorData = JSON.parse(textData);
-            throw new Error(errorData.error || "Logout failed");
-          }
-        } catch {
-          // Si on ne peut pas parser l'erreur, on utilise un message générique
-          throw new Error("Logout failed");
-        }
-      }
+    const data = JSON.parse(textData);
 
-      return true;
-    } catch (error) {
-      console.error("Error during logout:", error);
-      throw error;
+    if (!response.ok) {
+      return { authenticated: false };
     }
+
+    return { authenticated: data.authenticated, user: data.user };
+  },
+  async logout() {
+    const response = await fetch("/api/moderator/logout", {
+      method: "POST",
+      credentials: "include",
+    });
+
+    if (!response.ok) {
+      const textData = await response.text();
+      if (textData) {
+        const errorData = JSON.parse(textData);
+        throw new Error(errorData.error || "Échec de la déconnexion");
+      }
+    }
+
+    return true;
   },
 };
 

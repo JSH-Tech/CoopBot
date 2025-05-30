@@ -2,7 +2,6 @@
 import { useParams, useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import LaCiteLogo from "@/components/LaCiteLogo";
 import {
   showSuccess,
   showError,
@@ -25,30 +24,24 @@ export default function DetailsQuestionPage() {
 
   useEffect(() => {
     const fetchQuestionDetails = async () => {
-      try {
-        setLoading(true);
-        const response = await fetch(`/api/questions/${id}`);
+      setLoading(true);
+      const response = await fetch(`/api/questions/${id}`);
 
-        if (!response.ok) {
-          if (response.status === 404) {
-            throw new Error("Question non trouvée");
-          }
-          throw new Error(
-            "Erreur lors de la récupération des détails de la question"
-          );
+      if (!response.ok) {
+        if (response.status === 404) {
+          throw new Error("Question non trouvée");
         }
-
-        const data = await response.json();
-        setQuestionData(data);
-        setEditedQuestion(data.question);
-        setEditedResponse(data.reponse);
-        setEditedCategory(data.categorie);
-      } catch (err) {
-        console.error("Error fetching question details:", err);
-        setError(err.message);
-      } finally {
-        setLoading(false);
+        throw new Error(
+          "Erreur lors de la récupération des détails de la question"
+        );
       }
+
+      const data = await response.json();
+      setQuestionData(data);
+      setEditedQuestion(data.question);
+      setEditedResponse(data.reponse);
+      setEditedCategory(data.categorie);
+      setLoading(false);
     };
 
     if (id) {
@@ -69,64 +62,51 @@ export default function DetailsQuestionPage() {
   };
 
   const handleSave = async () => {
-    try {
-      setLoading(true);
-      const response = await fetch(`/api/questions/${id}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          question: editedQuestion,
-          reponse: editedResponse,
-          categorie: editedCategory,
-          moderateur_id: questionData.moderateur_id,
-          type_reponse: questionData.type_reponse || "standard", // Assurer que type_reponse est inclus
-        }),
-      });
+    setLoading(true);
+    const response = await fetch(`/api/questions/${id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        question: editedQuestion,
+        reponse: editedResponse,
+        categorie: editedCategory,
+        moderateur_id: questionData.moderateur_id,
+        type_reponse: questionData.type_reponse || "standard", // Assurer que type_reponse est inclus
+      }),
+    });
 
-      if (!response.ok) {
-        throw new Error("Erreur lors de la mise à jour de la question");
-      }
-
-      const updatedData = await response.json();
-      setQuestionData(updatedData);
-      setIsEditing(false);
-      setHasChanged(false);
-
-      // Afficher un message de confirmation
-      showSuccess("Question mise à jour avec succès dans la base de données!");
-    } catch (err) {
-      console.error("Error updating question:", err);
-      setError(err.message);
-      showError("Erreur lors de la mise à jour de la question");
-    } finally {
-      setLoading(false);
+    if (!response.ok) {
+      throw new Error("Erreur lors de la mise à jour de la question");
     }
+
+    const updatedData = await response.json();
+    setQuestionData(updatedData);
+    setIsEditing(false);
+    setHasChanged(false);
+
+    // Afficher un message de confirmation
+    showSuccess("Question mise à jour avec succès dans la base de données!");
+    setLoading(false);
   };
 
   const handleDelete = async () => {
     showConfirmation(
       "Êtes-vous sûr de vouloir supprimer cette question ?",
       async () => {
-        try {
-          setLoading(true);
-          const response = await fetch(`/api/questions/${id}`, {
-            method: "DELETE",
-          });
+        setLoading(true);
+        const response = await fetch(`/api/questions/${id}`, {
+          method: "DELETE",
+        });
 
-          if (!response.ok) {
-            throw new Error("Erreur lors de la suppression de la question");
-          }
-
-          // Rediriger vers la liste des questions après suppression
-          router.push("/questions-list");
-        } catch (err) {
-          console.error("Error deleting question:", err);
-          setError(err.message);
-        } finally {
-          setLoading(false);
+        if (!response.ok) {
+          throw new Error("Erreur lors de la suppression de la question");
         }
+
+        // Rediriger vers la liste des questions après suppression
+        router.push("/questions-list");
+        setLoading(false);
       }
     );
   };
@@ -157,9 +137,6 @@ export default function DetailsQuestionPage() {
   if (error) {
     return (
       <div className="min-h-screen flex flex-col items-center p-8 space-y-6 bg-white">
-        <div className="self-start">
-          <LaCiteLogo />
-        </div>
         <Link href="/questions-list" className="self-start text-blue-600">
           ← Retour à la liste
         </Link>
@@ -172,13 +149,6 @@ export default function DetailsQuestionPage() {
     <div className="min-h-screen flex flex-col">
       {/* Barre de navigation */}
       <MenuModerateur />
-      <div className="w-full bg-white shadow-sm">
-        <div className="container mx-auto px-4 py-4 flex items-center">
-          <div className="flex items-center space-x-4">
-            <LaCiteLogo />
-          </div>
-        </div>
-      </div>
       <div className="flex-1 flex flex-col items-center p-8 space-y-6 bg-white">
         {/* Lien retour */}
         <Link href="/questions-list" className="self-start text-blue-600">
@@ -193,7 +163,7 @@ export default function DetailsQuestionPage() {
               <h3 className="text-lg font-medium mb-4">Question</h3>
               {isEditing ? (
                 <textarea
-                  className="w-full p-3 rounded border mb-4"
+                  className="w-full p-3 rounded border mb-4  border-gray-300 focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500"
                   value={editedQuestion}
                   onChange={(e) => setEditedQuestion(e.target.value)}
                   rows={3}
@@ -207,7 +177,7 @@ export default function DetailsQuestionPage() {
               <h3 className="text-lg font-medium mb-4">Réponse</h3>
               {isEditing ? (
                 <textarea
-                  className="w-full p-3 rounded border mb-4"
+                  className="w-full p-3 rounded border mb-4  border-gray-300 focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500"
                   value={editedResponse}
                   onChange={(e) => setEditedResponse(e.target.value)}
                   rows={5}
@@ -222,7 +192,7 @@ export default function DetailsQuestionPage() {
               {isEditing ? (
                 <input
                   type="text"
-                  className="w-full p-3 rounded border"
+                  className="w-full p-3 rounded border border-gray-300 focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500"
                   value={editedCategory}
                   onChange={(e) => setEditedCategory(e.target.value)}
                 />
@@ -233,19 +203,19 @@ export default function DetailsQuestionPage() {
               )}
             </div>
 
-            <div className="flex flex-wrap justify-center items-center gap-4 mt-6">
+            <div className="flex flex-wrap justify-end items-center gap-4 mt-6">
               {isEditing ? (
                 <>
                   <button
                     onClick={handleCancel}
-                    className="bg-gray-400 text-white px-4 py-2 rounded"
+                    className="bg-gray-700 text-white px-4 py-2 rounded-2xl hover:cursor-pointer"
                   >
                     Annuler
                   </button>
                   <button
                     onClick={handleSave}
                     disabled={!hasChanged || loading}
-                    className="bg-green-500 text-white px-4 py-2 rounded disabled:opacity-50 flex items-center"
+                    className="bg-green-600 text-white px-4 py-2 rounded-2xl disabled:opacity-50 flex items-center hover:cursor-pointer"
                   >
                     {loading ? (
                       <>
@@ -262,14 +232,14 @@ export default function DetailsQuestionPage() {
                   <button
                     onClick={handleDelete}
                     disabled={loading}
-                    className="bg-red-500 text-white px-4 py-2 rounded disabled:opacity-50 hover:cursor-pointer"
+                    className="bg-red-500 text-white px-4 py-2 rounded-2xl disabled:opacity-50 hover:cursor-pointer"
                   >
                     Supprimer
                   </button>
                   <button
                     onClick={handleEdit}
                     disabled={loading}
-                    className="bg-blue-500 text-white px-4 py-2 rounded disabled:opacity-50 hover:cursor-pointer"
+                    className="bg-blue-500 text-white px-4 py-2 rounded-2xl disabled:opacity-50 hover:cursor-pointer"
                   >
                     Modifier
                   </button>

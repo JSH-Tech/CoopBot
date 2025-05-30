@@ -1,11 +1,12 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { BarChart3, Users, MessageSquare, Database } from "lucide-react";
-import LaCiteLogo from "@/components/LaCiteLogo";
 import MenuModerateur from "@/components/menu/MenuModerateur";
 
+
+
 const StatCard = ({ icon: Icon, label, value, loading }) => (
-  <div className="flex items-center gap-4 p-4 bg-white rounded-xl shadow border w-full">
+  <div className="flex items-center gap-4 p-4 bg-white rounded-xl shadow w-full">
     <div className="p-2 rounded-full bg-gray-100 text-gray-600">
       <Icon className="w-6 h-6" />
     </div>
@@ -32,7 +33,6 @@ const page = () => {
 
   useEffect(() => {
     const fetchStats = async () => {
-      try {
         setLoading(true);
         setError(null);
 
@@ -61,12 +61,8 @@ const page = () => {
           interactions: dataInteractions.interactions.length,
           faqs: dataFaqs.length,
         });
-      } catch (error) {
-        console.error("Erreur lors du chargement des stats :", error);
-        setError(error.message);
-      } finally {
+      
         setLoading(false);
-      }
     };
 
     fetchStats();
@@ -79,8 +75,7 @@ const page = () => {
   return (
     <div>
       <MenuModerateur />
-      <div className="p-4 space-y-6 text-black">
-        <LaCiteLogo />
+      <div className="p-4 space-y-6 text-gray-700">
         <h2 className="text-2xl font-bold text-center">
           Tableau de bord modérateur
         </h2>

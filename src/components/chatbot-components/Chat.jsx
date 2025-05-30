@@ -5,7 +5,6 @@ import ChatBubbleBot from "@/components/chatbot-components/ChatBubbleBot";
 import ChatInput from "@/components/chatbot-components/ChatInput";
 
 const Chat = ({ userData }) => {
-  // Initialisation des états et des références
   const [question, setQuestion] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef(null);
@@ -18,7 +17,6 @@ const Chat = ({ userData }) => {
     },
   ]);
 
-  // Fonction pour faire défiler jusqu'au bas des messages
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
@@ -27,42 +25,23 @@ const Chat = ({ userData }) => {
     scrollToBottom();
   }, [messages]);
 
-  // Fonction pour enregistrer une interaction utilisateur-bot
   const saveInteraction = async (question, answer) => {
-    try {
-      const response = await fetch("/api/interactions", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          nom: userData?.name,
-          email: userData?.email,
-          programme: userData?.programme,
-          session: userData?.session,
-          question: question,
-          reponse: answer,
-        }),
-      });
+    const response = await fetch("/api/interactions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        nom: userData?.name,
+        email: userData?.email,
+        programme: userData?.programme,
+        session: userData?.session,
+        question: question,
+        reponse: answer,
+      }),
+    });
 
-      if (!response.ok) {
-        const textResponse = await response.text();
-        let errorData;
-
-        try {
-          errorData = textResponse ? JSON.parse(textResponse) : null;
-        } catch {
-          console.error(
-            "Réponse non-JSON de l'API interactions:",
-            textResponse
-          );
-        }
-
-        console.error(
-          "Erreur lors de l'enregistrement de l'interaction:",
-          errorData?.error || `Erreur ${response.status}`
-        );
-      }
-    } catch (error) {
-      console.error("Erreur lors de l'enregistrement de l'interaction:", error);
+    if (!response.ok) {
+      const textResponse = await response.text();
+      JSON.parse(textResponse);
     }
   };
 
@@ -93,12 +72,9 @@ const Chat = ({ userData }) => {
 
         let result;
         try {
-          // Obtenir la réponse en tant que texte d'abord
           const responseText = await response.text();
-          // Tenter de parser le texte en JSON
           result = responseText ? JSON.parse(responseText) : null;
-        } catch (jsonError) {
-          console.error("Réponse non-JSON du chatbot:", jsonError);
+        } catch {
           throw new Error("Format de réponse invalide du chatbot");
         }
 
@@ -134,32 +110,29 @@ const Chat = ({ userData }) => {
           await saveInteraction(trimmedQuestion, botResponse);
         }
 
+        setIsLoading(false);
         return;
       } catch (error) {
-        console.error("Erreur lors de l'appel à l'API:", error);
+        error;
         setMessages([
           ...newMessages,
           {
             from: "bot",
-            text:
-              error.message ||
-              "Désolé, une erreur s'est produite. Veuillez réessayer.",
+            text: "Désolé, une erreur s'est produite. Veuillez réessayer.",
           },
         ]);
         await saveInteraction(
           trimmedQuestion,
-          error.message || "Erreur lors de la communication avec le chatbot"
+          "Erreur lors de la communication avec le chatbot"
         );
-      } finally {
         setIsLoading(false);
       }
     }
   };
 
-  // Rendu de l'interface utilisateur du chat
   return (
-    <div className="flex flex-col h-full bg-white">
-      <div className="flex-1 space-y-2 p-2 overflow-y-auto">
+    <div className="flex flex-col bg-white">
+      <div className="h-[22.4rem] space-y-2 p-2 overflow-y-auto">
         {messages.map((msg, index) =>
           msg.from === "bot" ? (
             <div key={index} className="flex w-full justify-start">

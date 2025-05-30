@@ -15,29 +15,23 @@ const Formulaire = ({ isSessionActive }) => {
     email: "",
   });
 
-  // Si une session est active, récupérer les données utilisateur
   useEffect(() => {
     if (isSessionActive) {
-      try {
-        const userData = localStorage.getItem("chatbot_user_data");
-        if (userData) {
-          setFormData(JSON.parse(userData));
-          setShowChat(true);
-        }
-      } catch (error) {
-        console.error("Error loading user data:", error);
+      const userData = localStorage.getItem("chatbot_user_data");
+      if (userData) {
+        setFormData(JSON.parse(userData));
+        setShowChat(true);
       }
     }
   }, [isSessionActive]);
 
-  // Si l'utilisateur ignore le formulaire, on stocke un ID temporaire
   const handleShowChat = () => {
     const tempUserData = {
-      id: `temp_${Date.now()}`,
-      name: "Anonyme",
-      email: "anonymous@temp.com",
-      programme: "Non spécifié",
-      session: "Non spécifiée",
+      id: `${Date.now()}`,
+      name: "Aucun",
+      email: "Aucun",
+      programme: "Aucun",
+      session: "Aucun",
     };
     localStorage.setItem("chatbot_user_data", JSON.stringify(tempUserData));
 
@@ -84,64 +78,51 @@ const Formulaire = ({ isSessionActive }) => {
       return;
     }
 
-    try {
-      const response = await fetch("/api/users", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
+    const response = await fetch("/api/users", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(formData),
+    });
 
-      const textResponse = await response.text();
-      let userData;
+    const textResponse = await response.text();
+    let userData = textResponse ? JSON.parse(textResponse) : null;
 
-      try {
-        userData = textResponse ? JSON.parse(textResponse) : null;
-      } catch {
-        console.error("Failed to parse response as JSON:", textResponse);
-        throw new Error("Format de réponse invalide du serveur");
-      }
-
-      if (!response.ok) {
-        throw new Error(
-          userData?.error ||
-            "Erreur lors de l'enregistrement des données utilisateur"
-        );
-      }
-
-      if (!userData) {
-        throw new Error("Aucune donnée utilisateur reçue du serveur");
-      }
-
-      setFormData((prev) => ({ ...prev, id: userData.id }));
-
-      localStorage.setItem(
-        "chatbot_user_data",
-        JSON.stringify({
-          ...formData,
-          id: userData.id,
-        })
-      );
-
-      const sessionData = {
-        startTime: new Date().toISOString(),
-        expiry: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
-        isTemporary: false,
-      };
-      localStorage.setItem("chatbot_session", JSON.stringify(sessionData));
-
-      setShowChat(true);
-    } catch (error) {
-      console.error("Error saving user data:", error);
-      showError(
-        "Une erreur est survenue lors de l'enregistrement de vos informations. Veuillez réessayer."
+    if (!response.ok) {
+      throw new Error(
+        userData?.error ||
+          "Erreur lors de l'enregistrement des données utilisateur"
       );
     }
+
+    if (!userData) {
+      throw new Error("Aucune donnée utilisateur reçue du serveur");
+    }
+
+    setFormData((prev) => ({ ...prev, id: userData.id }));
+
+    localStorage.setItem(
+      "chatbot_user_data",
+      JSON.stringify({
+        ...formData,
+        id: userData.id,
+      })
+    );
+
+    const sessionData = {
+      startTime: new Date().toISOString(),
+      expiry: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
+      isTemporary: false,
+    };
+    localStorage.setItem("chatbot_session", JSON.stringify(sessionData));
+
+    setShowChat(true);
   };
 
   // Vérifie si tous les champs sont remplis et si l'email est valide pour activer le bouton Envoyer
   const validateEmail = (email) => {
+    //Regex de verificaton des caracteres de l'email
     const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return re.test(email);
   };

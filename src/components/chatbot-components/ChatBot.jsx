@@ -7,18 +7,13 @@ const Chatbot = () => {
   const [isSessionActive, setIsSessionActive] = useState(false);
 
   useEffect(() => {
-    // Vérifier si une session utilisateur est active
     const checkSession = () => {
       const sessionData = localStorage.getItem("chatbot_session");
       if (sessionData) {
-        try {
-          const { expiry } = JSON.parse(sessionData);
-          if (expiry && new Date(expiry) > new Date()) {
-            setIsSessionActive(true);
-            return;
-          }
-        } catch (error) {
-          console.error("Error parsing session data:", error);
+        const { expiry } = JSON.parse(sessionData);
+        if (expiry && new Date(expiry) > new Date()) {
+          setIsSessionActive(true);
+          return;
         }
       }
       setIsSessionActive(false);
@@ -42,11 +37,15 @@ const Chatbot = () => {
 
   return (
     <div
-      className={`flex flex-col gap-2 rounded md:w-[25rem] ${
-        showChatBot ? "md:h-[35rem]" : "h-auto"
-      } ${!showChatBot ? "pointer-events-none" : ""}`}
+      className={`flex flex-col gap-2 rounded ${
+        !showChatBot ? "pointer-events-none" : ""
+      }`}
     >
-      <div className={`flex-1 ${showChatBot ? "block" : "hidden"}`}>
+      <div
+        className={`flex-1 w-[18rem] md:w-[25rem] ${
+          showChatBot ? "block" : "hidden"
+        }`}
+      >
         {showChatBot && <Form isSessionActive={isSessionActive} />}
       </div>
       <div className="flex justify-end">
@@ -55,7 +54,7 @@ const Chatbot = () => {
             <img
               src="/image/bot.jpg"
               alt="Bot Logo"
-              className="w-14 h-14 rounded-full object-cover hover:cursor-pointer hover:opacity-90 transition-opacity"
+              className="w-12 h-12 rounded-full object-cover hover:cursor-pointer hover:opacity-90 transition-opacity"
               onClick={handleToggleChatBot}
               role="button"
               tabIndex={0}
@@ -69,7 +68,7 @@ const Chatbot = () => {
             <img
               src="/image/cancel.png"
               alt="Fermer"
-              className="w-14 h-14 rounded-full object-cover hover:cursor-pointer hover:opacity-90 transition-opacity"
+              className="w-12 h-12 rounded-full object-cover hover:cursor-pointer hover:opacity-90 transition-opacity"
               onClick={handleToggleChatBot}
               role="button"
               tabIndex={0}
