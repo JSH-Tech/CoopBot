@@ -162,7 +162,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "C:\\Users\\jabir\\Desktop\\projects\\CoopBot\\src\\generated\\prisma",
+      "value": "C:\\Users\\abots\\Desktop\\Seesion 4\\Competition\\CoopBot\\src\\generated\\prisma",
       "fromEnvVar": null
     },
     "config": {
@@ -176,7 +176,7 @@ const config = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "C:\\Users\\jabir\\Desktop\\projects\\CoopBot\\prisma\\schema.prisma",
+    "sourceFilePath": "C:\\Users\\abots\\Desktop\\Seesion 4\\Competition\\CoopBot\\prisma\\schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {

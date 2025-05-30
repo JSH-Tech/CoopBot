@@ -1,3 +1,4 @@
+#action/models.py
 from sqlalchemy import Column, Integer, String, Enum as SqlEnum
 from sqlalchemy.orm import declarative_base
 from enum import Enum
@@ -13,7 +14,7 @@ class TypeReponse(str, Enum):
 
 # Définition du modèle RepertoireFAQ
 class RepertoireFAQ(Base):
-    __tablename__ = "RepertoireFAQ"  # Nom de la table dans la base de données
+    __tablename__ = "RepertoireFAQ" 
     # Identifiant unique, clé primaire
     id = Column(Integer, primary_key=True, index=True)  
     # Champ pour la question, obligatoire
