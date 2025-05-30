@@ -1,7 +1,6 @@
 "use client";
 import React from "react";
 import QuestionsList from "./QuestionsList";
-import LaCiteLogo from "@/components/LaCiteLogo";
 import MenuModerateur from "@/components/menu/MenuModerateur";
 
 const QuestionsListPage = () => {

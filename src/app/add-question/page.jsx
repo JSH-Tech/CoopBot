@@ -2,7 +2,6 @@
 import React from "react";
 import AddQuestion from "./AddQuestion";
 import Link from "next/link";
-import LaCiteLogo from "@/components/LaCiteLogo";
 import MenuModerateur from "@/components/menu/MenuModerateur";
 
 const AddQuestionPage = () => {

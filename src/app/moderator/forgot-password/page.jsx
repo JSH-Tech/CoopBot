@@ -23,43 +23,37 @@ export default function ForgotPasswordPage() {
     setError(null);
     setMessage(null);
 
-    try {
-      const response = await fetch("/api/moderator/forgot-password", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
+    const response = await fetch("/api/moderator/forgot-password", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
 
-      const data = await response.json();
+    const data = await response.json();
 
-      if (!response.ok) {
-        throw new Error(
-          data.error || "Erreur lors de la demande de réinitialisation"
-        );
-      }
-
-      setMessage(
-        "Si cet email est associé à un compte modérateur, vous recevrez un code de vérification pour réinitialiser votre mot de passe."
+    if (!response.ok) {
+      throw new Error(
+        data.error || "Erreur lors de la demande de réinitialisation"
       );
-
-      // Si un token est retourné, redirigez l'utilisateur vers la page de vérification du code
-      if (data.resetToken) {
-        // Passer le token en paramètre d'URL (encodé)
-        router.push(
-          `/moderator/verify-code?token=${encodeURIComponent(data.resetToken)}`
-        );
-      }
-    } catch (err) {
-      console.error("Error requesting password reset:", err);
-      setError(err.message);
-    } finally {
-      setLoading(false);
     }
+
+    setMessage(
+      "Si cet email est associé à un compte modérateur, vous recevrez un code de vérification pour réinitialiser votre mot de passe."
+    );
+
+    // Si un token est retourné, redirigez l'utilisateur vers la page de vérification du code
+    if (data.resetToken) {
+      // Passer le token en paramètre d'URL (encodé)
+      router.push(
+        `/moderator/verify-code?token=${encodeURIComponent(data.resetToken)}`
+      );
+    }
+    setLoading(false);
   };
 
   return (
     <div>
-      <MenuModerateur showLinks={false}/>
+      <MenuModerateur showLinks={false} />
       <Link href="/" className="p-4  text-blue-600">
         ← Annuler
       </Link>

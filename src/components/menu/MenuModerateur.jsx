@@ -14,28 +14,16 @@ export default function MenuModerateur({ showLinks = true }) {
   useEffect(() => {
     // Vérifier si l'utilisateur est authentifié
     const checkAuth = async () => {
-      try {
-        const authStatus = await authService.checkAuth();
-        setIsAuthenticated(authStatus.authenticated);
-      } catch (error) {
-        console.error(
-          "Erreur lors de la vérification de l'authentification:",
-          error
-        );
-        setIsAuthenticated(false);
-      }
+      const authStatus = await authService.checkAuth();
+      setIsAuthenticated(authStatus.authenticated);
     };
 
     checkAuth();
   }, []);
 
   const handleLogout = async () => {
-    try {
-      await authService.logout();
-      router.push("/");
-    } catch (error) {
-      console.error("Erreur lors de la déconnexion:", error);
-    }
+    await authService.logout();
+    router.push("/");
   };
 
   const links = [

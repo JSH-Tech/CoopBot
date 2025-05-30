@@ -2,7 +2,6 @@
 import { useParams, useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import LaCiteLogo from "@/components/LaCiteLogo";
 import {
   showSuccess,
   showError,
@@ -25,30 +24,24 @@ export default function DetailsQuestionPage() {
 
   useEffect(() => {
     const fetchQuestionDetails = async () => {
-      try {
-        setLoading(true);
-        const response = await fetch(`/api/questions/${id}`);
+      setLoading(true);
+      const response = await fetch(`/api/questions/${id}`);
 
-        if (!response.ok) {
-          if (response.status === 404) {
-            throw new Error("Question non trouvée");
-          }
-          throw new Error(
-            "Erreur lors de la récupération des détails de la question"
-          );
+      if (!response.ok) {
+        if (response.status === 404) {
+          throw new Error("Question non trouvée");
         }
-
-        const data = await response.json();
-        setQuestionData(data);
-        setEditedQuestion(data.question);
-        setEditedResponse(data.reponse);
-        setEditedCategory(data.categorie);
-      } catch (err) {
-        console.error("Error fetching question details:", err);
-        setError(err.message);
-      } finally {
-        setLoading(false);
+        throw new Error(
+          "Erreur lors de la récupération des détails de la question"
+        );
       }
+
+      const data = await response.json();
+      setQuestionData(data);
+      setEditedQuestion(data.question);
+      setEditedResponse(data.reponse);
+      setEditedCategory(data.categorie);
+      setLoading(false);
     };
 
     if (id) {
@@ -69,64 +62,51 @@ export default function DetailsQuestionPage() {
   };
 
   const handleSave = async () => {
-    try {
-      setLoading(true);
-      const response = await fetch(`/api/questions/${id}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          question: editedQuestion,
-          reponse: editedResponse,
-          categorie: editedCategory,
-          moderateur_id: questionData.moderateur_id,
-          type_reponse: questionData.type_reponse || "standard", // Assurer que type_reponse est inclus
-        }),
-      });
+    setLoading(true);
+    const response = await fetch(`/api/questions/${id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        question: editedQuestion,
+        reponse: editedResponse,
+        categorie: editedCategory,
+        moderateur_id: questionData.moderateur_id,
+        type_reponse: questionData.type_reponse || "standard", // Assurer que type_reponse est inclus
+      }),
+    });
 
-      if (!response.ok) {
-        throw new Error("Erreur lors de la mise à jour de la question");
-      }
-
-      const updatedData = await response.json();
-      setQuestionData(updatedData);
-      setIsEditing(false);
-      setHasChanged(false);
-
-      // Afficher un message de confirmation
-      showSuccess("Question mise à jour avec succès dans la base de données!");
-    } catch (err) {
-      console.error("Error updating question:", err);
-      setError(err.message);
-      showError("Erreur lors de la mise à jour de la question");
-    } finally {
-      setLoading(false);
+    if (!response.ok) {
+      throw new Error("Erreur lors de la mise à jour de la question");
     }
+
+    const updatedData = await response.json();
+    setQuestionData(updatedData);
+    setIsEditing(false);
+    setHasChanged(false);
+
+    // Afficher un message de confirmation
+    showSuccess("Question mise à jour avec succès dans la base de données!");
+    setLoading(false);
   };
 
   const handleDelete = async () => {
     showConfirmation(
       "Êtes-vous sûr de vouloir supprimer cette question ?",
       async () => {
-        try {
-          setLoading(true);
-          const response = await fetch(`/api/questions/${id}`, {
-            method: "DELETE",
-          });
+        setLoading(true);
+        const response = await fetch(`/api/questions/${id}`, {
+          method: "DELETE",
+        });
 
-          if (!response.ok) {
-            throw new Error("Erreur lors de la suppression de la question");
-          }
-
-          // Rediriger vers la liste des questions après suppression
-          router.push("/questions-list");
-        } catch (err) {
-          console.error("Error deleting question:", err);
-          setError(err.message);
-        } finally {
-          setLoading(false);
+        if (!response.ok) {
+          throw new Error("Erreur lors de la suppression de la question");
         }
+
+        // Rediriger vers la liste des questions après suppression
+        router.push("/questions-list");
+        setLoading(false);
       }
     );
   };

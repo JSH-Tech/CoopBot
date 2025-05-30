@@ -10,80 +10,70 @@ const __dirname = path.dirname(__filename);
 const prisma = new PrismaClient();
 
 function parseFAQFile(filePath) {
-  try {
-    const content = fs.readFileSync(filePath, "utf-8");
-    const lines = content
-      .split("\n")
-      .map((line) => line.trim())
-      .filter((line) => line);
+  const content = fs.readFileSync(filePath, "utf-8");
+  const lines = content
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line);
 
-    const faqs = [];
-    let i = 0;
-    let currentCategory = "Général"; // Catégorie par défaut
+  const faqs = [];
+  let i = 0;
+  let currentCategory = "Général"; // Catégorie par défaut
 
-    while (i < lines.length) {
-      const line = lines[i];
+  while (i < lines.length) {
+    const line = lines[i];
 
-      // Si c'est une ligne qui n'est pas une question (pas de point d'interrogation)
-      // et qui n'est pas un commentaire, c'est potentiellement une catégorie
-      if (!line.endsWith("?") && !line.startsWith("//")) {
-        // Si la ligne est en texte normal (pas trop longue) et sans ponctuation,
-        // on la considère comme une catégorie
-        if (line.length < 50 && !line.includes(".") && !line.includes(",")) {
-          currentCategory = line;
-          i++;
-          continue;
-        }
-      }
-
-      // Si c'est une question (se termine par ?)
-      if (line.endsWith("?")) {
-        const question = line;
+    // Si c'est une ligne qui n'est pas une question (pas de point d'interrogation)
+    // et qui n'est pas un commentaire, c'est potentiellement une catégorie
+    if (!line.endsWith("?") && !line.startsWith("//")) {
+      // Si la ligne est en texte normal (pas trop longue) et sans ponctuation,
+      // on la considère comme une catégorie
+      if (line.length < 50 && !line.includes(".") && !line.includes(",")) {
+        currentCategory = line;
         i++;
-
-        // Collecter la réponse jusqu'à la prochaine question
-        let reponse = "";
-        while (
-          i < lines.length &&
-          !lines[i].endsWith("?") &&
-          (lines[i].includes(".") ||
-            lines[i].includes(",") ||
-            reponse === "" ||
-            lines[i].length > 50)
-        ) {
-          if (reponse) reponse += " ";
-          reponse += lines[i];
-          i++;
-        }
-
-        if (reponse.trim()) {
-          faqs.push({
-            question: question,
-            reponse: reponse.trim(),
-            categorie: currentCategory,
-            type_reponse: "standard",
-          });
-        }
-      } else {
-        i++;
+        continue;
       }
     }
 
-    return faqs;
-  } catch (error) {
-    console.error("Erreur lors de la lecture du fichier FAQ:", error);
-    return [];
+    // Si c'est une question (se termine par ?)
+    if (line.endsWith("?")) {
+      const question = line;
+      i++;
+
+      // Collecter la réponse jusqu'à la prochaine question
+      let reponse = "";
+      while (
+        i < lines.length &&
+        !lines[i].endsWith("?") &&
+        (lines[i].includes(".") ||
+          lines[i].includes(",") ||
+          reponse === "" ||
+          lines[i].length > 50)
+      ) {
+        if (reponse) reponse += " ";
+        reponse += lines[i];
+        i++;
+      }
+
+      if (reponse.trim()) {
+        faqs.push({
+          question: question,
+          reponse: reponse.trim(),
+          categorie: currentCategory,
+          type_reponse: "standard",
+        });
+      }
+    } else {
+      i++;
+    }
   }
+  return faqs;
 }
 
 async function main() {
-  console.log("Début du seeding...");
-
   // Hasher les mots de passe avec bcrypt
   const saltRounds = 10;
   const hashedPassword = await bcrypt.hash("admin123", saltRounds);
-
-  console.log("Créer les utilisateurs modérateurs...");
 
   // 1. Créer des utilisateurs modérateurs
   const moderateur = await prisma.utilisateur.upsert({
@@ -113,14 +103,10 @@ async function main() {
       },
     });
   }
-
-  console.log("Seeding terminé avec succès !");
-  console.log(`${faqsFromFile.length} FAQs ajoutées depuis le fichier`);
 }
 
 main()
-  .catch((e) => {
-    console.error("Erreur pendant le seeding:", e);
+  .catch((_) => {
     process.exit(1);
   })
   .finally(async () => {

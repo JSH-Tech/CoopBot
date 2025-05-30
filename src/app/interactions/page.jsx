@@ -2,7 +2,8 @@
 import React from "react";
 import InteractionTable from "@/components/moderator/InteractionTable";
 import MenuModerateur from "@/components/menu/MenuModerateur";
-import LaCiteLogo from "@/components/LaCiteLogo";
+
+
 
 const InteractionsPage = () => {
   return (

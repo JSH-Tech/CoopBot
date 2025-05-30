@@ -17,35 +17,28 @@ const QuestionsList = () => {
 
   useEffect(() => {
     const fetchQuestions = async () => {
-      try {
-        setLoading(true);
-        const response = await fetch("/api/questions");
+      setLoading(true);
+      const response = await fetch("/api/questions");
 
-        if (!response.ok) {
-          throw new Error("Erreur lors de la récupération des questions");
-        }
-
-        const textResponse = await response.text();
-        let data;
-
-        try {
-          data = textResponse ? JSON.parse(textResponse) : [];
-        } catch (parseError) {
-          console.error(
-            "Failed to parse response as JSON:",
-            textResponse,
-            parseError
-          );
-          throw new Error("Format de réponse invalide du serveur");
-        }
-
-        setQuestions(data);
-      } catch (err) {
-        console.error("Error fetching questions:", err);
-        setError(err.message);
-      } finally {
-        setLoading(false);
+      if (!response.ok) {
+        throw new Error("Erreur lors de la récupération des questions");
       }
+
+      const textResponse = await response.text();
+      let data;
+
+      try {
+        data = textResponse ? JSON.parse(textResponse) : [];
+      } catch (parseError) {
+        console.error(
+          "Failed to parse response as JSON:",
+          textResponse,
+          parseError
+        );
+        throw new Error("Format de réponse invalide du serveur");
+      }
+      setQuestions(data);
+      setLoading(false);
     };
 
     fetchQuestions();
@@ -86,19 +79,7 @@ const QuestionsList = () => {
           href="/add-question"
           className="flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-sm sm:text-base w-full sm:w-auto justify-center sm:justify-start"
         >
-          <span>Ajouter une question</span>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-5 w-5"
-            viewBox="0 0 20 20"
-            fill="currentColor"
-          >
-            <path
-              fillRule="evenodd"
-              d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"
-              clipRule="evenodd"
-            />
-          </svg>
+          <span>Ajouter une question +</span>
         </Link>
       </div>
 
@@ -108,24 +89,10 @@ const QuestionsList = () => {
           <input
             type="text"
             placeholder="Rechercher une question..."
-            className="w-full p-2 pl-10 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 text-sm sm:text-base"
+            className="w-full p-2 pl-5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 text-sm sm:text-base"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-5 w-5 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-            />
-          </svg>
         </div>
 
         {/* Filtres par catégorie */}
@@ -154,53 +121,13 @@ const QuestionsList = () => {
         <div className="bg-red-100 text-red-700 p-3 sm:p-4 rounded-lg text-center text-sm sm:text-base">
           <p className="font-medium">{error}</p>
           <p className="mt-2">
-            Veuillez réessayer plus tard ou contacter l'administrateur.
+            Veuillez réessayer plus tard ou contacter un support.
           </p>
         </div>
       ) : filteredQuestions.length === 0 ? (
         <div className="bg-gray-50 rounded-lg p-4 sm:p-8 text-center">
-          {questions.length === 0 ? (
+          {questions.length === 0 ? "" : (
             <>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-10 w-10 sm:h-12 sm:w-12 mx-auto text-gray-400 mb-3"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                />
-              </svg>
-              <p className="text-gray-600 mb-2 text-sm sm:text-base">
-                Aucune question n'a été ajoutée
-              </p>
-              <Link
-                href="/add-question"
-                className="text-green-600 hover:underline text-sm sm:text-base"
-              >
-                Ajouter votre première question
-              </Link>
-            </>
-          ) : (
-            <>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-10 w-10 sm:h-12 sm:w-12 mx-auto text-gray-400 mb-3"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                />
-              </svg>
               <p className="text-gray-600 text-sm sm:text-base">
                 Aucun résultat trouvé pour cette recherche
               </p>
@@ -210,9 +137,8 @@ const QuestionsList = () => {
       ) : (
         <div className="space-y-4">
           <p className="text-xs sm:text-sm text-gray-500 mb-2">
-            {filteredQuestions.length} question
-            {filteredQuestions.length > 1 ? "s" : ""} trouvée
-            {filteredQuestions.length > 1 ? "s" : ""}
+            {`${filteredQuestions.length} question
+            ${filteredQuestions.length > 1 ? "s" : ""}`}
           </p>
           <div className="flex flex-col gap-3 sm:gap-4">
             {currentQuestions.map((question) => (

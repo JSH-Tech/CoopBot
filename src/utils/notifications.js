@@ -1,6 +1,5 @@
 import { toast } from "react-toastify";
 
-// Fonction pour afficher un message de succès
 export const showSuccess = (message) => {
   toast.success(message, {
     position: "top-right",
@@ -12,7 +11,6 @@ export const showSuccess = (message) => {
   });
 };
 
-// Fonction pour afficher un message d'erreur
 export const showError = (message) => {
   toast.error(message, {
     position: "top-right",
@@ -24,7 +22,6 @@ export const showError = (message) => {
   });
 };
 
-// Fonction pour afficher un message d'information
 export const showInfo = (message) => {
   toast.info(message, {
     position: "top-right",
@@ -36,7 +33,6 @@ export const showInfo = (message) => {
   });
 };
 
-// Fonction pour afficher un message d'avertissement
 export const showWarning = (message) => {
   toast.warning(message, {
     position: "top-right",
@@ -48,15 +44,15 @@ export const showWarning = (message) => {
   });
 };
 
-// Fonction pour afficher une confirmation avec des options de confirmation et d'annulation
 export const showConfirmation = (message, onConfirm) => {
   toast.warn(
     <div>
       <p>{message}</p>
       <button
         onClick={() => {
-          onConfirm();
+          const result = onConfirm();
           toast.dismiss();
+          return result;
         }}
         className="bg-green-500 text-white px-3 py-1 rounded mr-2 mt-2 hover:cursor-pointer"
       >

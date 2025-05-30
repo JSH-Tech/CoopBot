@@ -7,18 +7,13 @@ const Chatbot = () => {
   const [isSessionActive, setIsSessionActive] = useState(false);
 
   useEffect(() => {
-    // Vérifier si une session utilisateur est active
     const checkSession = () => {
       const sessionData = localStorage.getItem("chatbot_session");
       if (sessionData) {
-        try {
-          const { expiry } = JSON.parse(sessionData);
-          if (expiry && new Date(expiry) > new Date()) {
-            setIsSessionActive(true);
-            return;
-          }
-        } catch (error) {
-          console.error("Error parsing session data:", error);
+        const { expiry } = JSON.parse(sessionData);
+        if (expiry && new Date(expiry) > new Date()) {
+          setIsSessionActive(true);
+          return;
         }
       }
       setIsSessionActive(false);
@@ -42,7 +37,9 @@ const Chatbot = () => {
 
   return (
     <div
-      className={`flex flex-col gap-2 rounded ${!showChatBot ? "pointer-events-none" : ""}`}
+      className={`flex flex-col gap-2 rounded ${
+        !showChatBot ? "pointer-events-none" : ""
+      }`}
     >
       <div
         className={`flex-1 w-[18rem] md:w-[25rem] ${

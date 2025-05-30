@@ -1,6 +1,10 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { showError, showSuccess } from "@/utils/notifications";
+import {
+  showConfirmation,
+  showError,
+  showSuccess,
+} from "@/utils/notifications";
 
 export default function InteractionTable() {
   const [interactions, setInteractions] = useState([]);
@@ -11,49 +15,43 @@ export default function InteractionTable() {
   const [totalPages, setTotalPages] = useState(1);
   const interactionsPerPage = 10;
 
-  // Fonction pour récupérer les interactions
   const fetchInteractions = async () => {
-    try {
-      let query = [];
-      if (search) query.push(`q=${encodeURIComponent(search)}`);
-      if (emailFilter) query.push(`email=${encodeURIComponent(emailFilter)}`);
-      query.push(`page=${currentPage}`);
-      query.push(`limit=${interactionsPerPage}`);
+    let query = [];
+    if (search) query.push(`q=${encodeURIComponent(search)}`);
+    if (emailFilter) query.push(`email=${encodeURIComponent(emailFilter)}`);
+    query.push(`page=${currentPage}`);
+    query.push(`limit=${interactionsPerPage}`);
 
-      const res = await fetch(`/api/interactions?${query.join("&")}`);
-      const data = await res.json();
-      setInteractions(data.interactions);
-      setTotalPages(Math.ceil(data.total / interactionsPerPage));
-    } catch (error) {
-      console.error("Erreur lors du chargement des interactions", error);
-    } finally {
-      setLoading(false);
-    }
+    const res = await fetch(`/api/interactions?${query.join("&")}`);
+    const data = await res.json();
+    setInteractions(data.interactions);
+    setTotalPages(Math.ceil(data.total / interactionsPerPage));
+    setLoading(false);
   };
 
   useEffect(() => {
     fetchInteractions();
   }, [currentPage, search, emailFilter]);
-  // Fonction pour supprimer une interaction
+
   const handleDelete = async (id) => {
-    if (!confirm("Voulez-vous vraiment supprimer cette interaction ?")) return;
+    showConfirmation(
+      "Voulez-vous vraiment supprimer cette interaction ?",
+      async () => {
+        const res = await fetch(`/api/interactions/${id}`, {
+          method: "DELETE",
+        });
 
-    try {
-      const res = await fetch(`/api/interactions/${id}`, {
-        method: "DELETE",
-      });
-
-      if (res.ok) {
-        setInteractions(interactions.filter((i) => i.id !== id));
-        showSuccess("Interaction supprimée avec succès");
-      } else {
-        showError("Erreur lors de la suppression");
+        if (res.ok) {
+          setInteractions(interactions.filter((i) => i.id !== id));
+          showSuccess("Interaction supprimée avec succès");
+        } else {
+          showError("Erreur lors de la suppression");
+        }
+        return true;
       }
-    } catch (error) {
-      console.error("Erreur de suppression:", error);
-    }
+    );
   };
-  // Fonction pour gérer la recherche
+
   const handleSearch = (e) => {
     e.preventDefault();
     setLoading(true);
@@ -109,16 +107,16 @@ export default function InteractionTable() {
             {interactions.map((interaction) => (
               <tr key={interaction.id}>
                 <td className="shadow px-2 py-1">
-                  {interaction.utilisateur?.nom || "-"}
+                  {interaction.utilisateur?.nom || ""}
                 </td>
                 <td className="shadow px-2 py-1">
-                  {interaction.utilisateur?.email || "-"}
+                  {interaction.utilisateur?.email || ""}
                 </td>
                 <td className="shadow px-2 py-1">
-                  {interaction.utilisateur?.programme || "-"}
+                  {interaction.utilisateur?.programme || ""}
                 </td>
                 <td className="shadow px-2 py-1">
-                  {interaction.utilisateur?.session || "-"}
+                  {interaction.utilisateur?.session || ""}
                 </td>
                 <td className="shadow px-2 py-1 max-w-xs break-words">
                   {interaction.question_posee}
@@ -148,7 +146,7 @@ export default function InteractionTable() {
             <button
               onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
               disabled={currentPage === 1}
-              className="px-3 py-1 rounded border border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-100"
+              className="px-3 py-1 rounded border border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-100 hover:cursor-pointer"
             >
               ←
             </button>
@@ -160,7 +158,7 @@ export default function InteractionTable() {
                   className={`px-3 py-1 rounded ${
                     currentPage === pageNumber
                       ? "bg-green-600 text-white"
-                      : "border border-gray-300 hover:bg-gray-100"
+                      : "border border-gray-300 hover:bg-gray-100 hover:cursor-pointer"
                   }`}
                 >
                   {pageNumber}
@@ -172,7 +170,7 @@ export default function InteractionTable() {
                 setCurrentPage((prev) => Math.min(prev + 1, totalPages))
               }
               disabled={currentPage === totalPages}
-              className="px-3 py-1 rounded border border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-100"
+              className="px-3 py-1 rounded border border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-100 hover:cursor-pointer"
             >
               →
             </button>

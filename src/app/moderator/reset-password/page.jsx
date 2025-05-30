@@ -4,7 +4,6 @@ import { useRouter } from "next/navigation";
 import MenuModerateur from "@/components/menu/MenuModerateur";
 import Link from "next/link";
 
-
 export default function ResetPasswordPage() {
   const router = useRouter();
   const [password, setPassword] = useState("");
@@ -21,9 +20,7 @@ export default function ResetPasswordPage() {
     if (urlToken) {
       setToken(urlToken);
     } else {
-      setError(
-        "Token manquant. Veuillez recommencer le processus de réinitialisation."
-      );
+      setError("Erreur avec lors du changement de mot de passe.");
     }
   }, []);
 
@@ -50,29 +47,23 @@ export default function ResetPasswordPage() {
     setLoading(true);
     setError(null);
 
-    try {
-      const response = await fetch("/api/moderator/reset-password", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token, password }),
-      });
+    const response = await fetch("/api/moderator/reset-password", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token, password }),
+    });
 
-      const data = await response.json();
+    const data = await response.json();
 
-      if (!response.ok) {
-        throw new Error(
-          data.error || "Erreur lors de la réinitialisation du mot de passe"
-        );
-      }
-
-      setSuccess(true);
-      setTimeout(() => router.push("/"), 2000);
-    } catch (err) {
-      console.error("Error resetting password:", err);
-      setError(err.message);
-    } finally {
-      setLoading(false);
+    if (!response.ok) {
+      throw new Error(
+        data.error || "Erreur lors de la réinitialisation du mot de passe"
+      );
     }
+
+    setSuccess(true);
+    setTimeout(() => router.push("/"), 2000);
+    setLoading(false);
   };
 
   return (

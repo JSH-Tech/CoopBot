@@ -18,23 +18,13 @@ export default function LoginModerator() {
     // Vérifier si l'utilisateur est déjà connecté
     const checkAuth = async () => {
       try {
-        console.log("Vérification de l'authentification...");
         const authStatus = await authService.checkAuth();
-        console.log("Statut d'authentification:", authStatus);
 
         if (authStatus.authenticated) {
-          console.log(
-            "Utilisateur authentifié, redirection vers /questions-list"
-          );
           router.push("/questions-list");
-        } else {
-          console.log("Utilisateur non authentifié");
         }
-      } catch (error) {
-        console.error(
-          "Erreur lors de la vérification d'authentification:",
-          error
-        );
+      } catch (_) {
+        // Gérer silencieusement les erreurs d'authentification
       }
     };
     checkAuth();
@@ -75,16 +65,13 @@ export default function LoginModerator() {
       // Si la réponse n'est pas OK, on gère l'erreur
       if (!response.ok) {
         const textResponse = await response.text();
-        let errorMessage = "Erreur lors de la connexion";
-
-        // Parser le texte en JSON
+        let errorMessage = "Erreur lors de la connexion"; // Parser le texte en JSON
         if (textResponse && textResponse.trim()) {
           // Utiliser un bloc try sans bloc catch
           const maybeJson = (() => {
             try {
               return JSON.parse(textResponse);
             } catch {
-              console.error("Réponse non-JSON reçue:", textResponse);
               return null;
             }
           })();
@@ -101,7 +88,6 @@ export default function LoginModerator() {
       // Réponse OK, rediriger vers la liste des questions
       router.push("/questions-list");
     } catch (err) {
-      console.error("Error logging in:", err);
       setError(err.message);
     } finally {
       setLoading(false);
@@ -110,7 +96,7 @@ export default function LoginModerator() {
 
   return (
     <div>
-      <MenuModerateur showLinks={false}/>
+      <MenuModerateur showLinks={false} />
       <div className="flex justify-center items-center">
         <div className="bg-white rounded-xl p-5 w-full max-w-lg md:shadow">
           <h1 className="text-2xl text-center font-semibold mb-6 mt-4">FAQ</h1>
@@ -153,7 +139,7 @@ export default function LoginModerator() {
                   // Icône œil
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    className="w-5 h-5"
+                    className="w-5 h-5 hover:cursor-pointer"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -168,7 +154,7 @@ export default function LoginModerator() {
                   // Icône œil barré
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    className="w-6 h-6"
+                    className="w-6 h-6 hover:cursor-pointer"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
