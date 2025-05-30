@@ -19,9 +19,22 @@ function parseFAQFile(filePath) {
 
     const faqs = [];
     let i = 0;
+    let currentCategory = "Général"; // Catégorie par défaut
 
     while (i < lines.length) {
       const line = lines[i];
+
+      // Si c'est une ligne qui n'est pas une question (pas de point d'interrogation)
+      // et qui n'est pas un commentaire, c'est potentiellement une catégorie
+      if (!line.endsWith("?") && !line.startsWith("//")) {
+        // Si la ligne est en texte normal (pas trop longue) et sans ponctuation,
+        // on la considère comme une catégorie
+        if (line.length < 50 && !line.includes(".") && !line.includes(",")) {
+          currentCategory = line;
+          i++;
+          continue;
+        }
+      }
 
       // Si c'est une question (se termine par ?)
       if (line.endsWith("?")) {
@@ -30,7 +43,14 @@ function parseFAQFile(filePath) {
 
         // Collecter la réponse jusqu'à la prochaine question
         let reponse = "";
-        while (i < lines.length && !lines[i].endsWith("?")) {
+        while (
+          i < lines.length &&
+          !lines[i].endsWith("?") &&
+          (lines[i].includes(".") ||
+            lines[i].includes(",") ||
+            reponse === "" ||
+            lines[i].length > 50)
+        ) {
           if (reponse) reponse += " ";
           reponse += lines[i];
           i++;
@@ -40,7 +60,7 @@ function parseFAQFile(filePath) {
           faqs.push({
             question: question,
             reponse: reponse.trim(),
-            categorie: "COOP", // Catégorie fixe pour votre fichier
+            categorie: currentCategory,
             type_reponse: "standard",
           });
         }
@@ -58,11 +78,11 @@ function parseFAQFile(filePath) {
 
 async function main() {
   console.log("Début du seeding...");
-  
+
   // Hasher les mots de passe avec bcrypt
   const saltRounds = 10;
   const hashedPassword = await bcrypt.hash("admin123", saltRounds);
-  
+
   console.log("Créer les utilisateurs modérateurs...");
 
   // 1. Créer des utilisateurs modérateurs
@@ -81,7 +101,7 @@ async function main() {
   });
 
   // 3. Lire et parser le fichier FAQ
-  const faqFilePath = path.join(__dirname, "faq.txt"); // Placez votre fichier faq.txt dans le dossier prisma
+  const faqFilePath = path.join(__dirname, "faq.txt");
   const faqsFromFile = parseFAQFile(faqFilePath);
 
   // 4. Ajouter les FAQs du fichier
@@ -94,15 +114,8 @@ async function main() {
     });
   }
 
-//   for (const faqData of faqsSupplementaires) {
-//     await prisma.repertoireFAQ.create({
-//       data: faqData,
-//     });
-//   }
-
   console.log("Seeding terminé avec succès !");
   console.log(`${faqsFromFile.length} FAQs ajoutées depuis le fichier`);
-//   console.log(`${faqsSupplementaires.length} FAQs supplémentaires ajoutées`);
 }
 
 main()

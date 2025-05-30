@@ -63,21 +63,21 @@ export default function InteractionTable() {
   if (loading) return <p className="text-center">Chargement...</p>;
 
   return (
-    <div className="p-4">
+    <div className="p-4 text-gray-700">
       <h2 className="text-xl font-bold mb-4">Interactions enregistrées</h2>
 
       <form className="mb-4 flex gap-2 flex-wrap" onSubmit={handleSearch}>
         <input
           type="text"
           placeholder="Recherche mot-clé"
-          className="border rounded px-2 py-1"
+          className="p-3 pl-10 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
         <input
           type="email"
           placeholder="Filtrer par email"
-          className="border rounded px-2 py-1"
+          className="p-3 pl-10 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500"
           value={emailFilter}
           onChange={(e) => setEmailFilter(e.target.value)}
         />
@@ -94,45 +94,45 @@ export default function InteractionTable() {
         <table className="w-full border-collapse border border-gray-300 text-sm">
           <thead className="bg-gray-100">
             <tr>
-              <th className="border px-2 py-1">Nom</th>
-              <th className="border px-2 py-1">Email</th>
-              <th className="border px-2 py-1">Programme</th>
-              <th className="border px-2 py-1">Session</th>
-              <th className="border px-2 py-1">Question</th>
-              <th className="border px-2 py-1">Réponse</th>
-              <th className="border px-2 py-1">Date</th>
-              <th className="border px-2 py-1">Action</th>
+              <th className="shadow px-2 py-1">Nom</th>
+              <th className="shadow px-2 py-1">Email</th>
+              <th className="shadow px-2 py-1">Programme</th>
+              <th className="shadow px-2 py-1">Session</th>
+              <th className="shadow px-2 py-1">Question</th>
+              <th className="shadow px-2 py-1">Réponse</th>
+              <th className="shadow px-2 py-1">Date</th>
+              <th className="shadow px-2 py-1">Action</th>
             </tr>
           </thead>
           <tbody>
             {/* // Affichage des interactions */}
             {interactions.map((interaction) => (
               <tr key={interaction.id}>
-                <td className="border px-2 py-1">
+                <td className="shadow px-2 py-1">
                   {interaction.utilisateur?.nom || "-"}
                 </td>
-                <td className="border px-2 py-1">
+                <td className="shadow px-2 py-1">
                   {interaction.utilisateur?.email || "-"}
                 </td>
-                <td className="border px-2 py-1">
+                <td className="shadow px-2 py-1">
                   {interaction.utilisateur?.programme || "-"}
                 </td>
-                <td className="border px-2 py-1">
+                <td className="shadow px-2 py-1">
                   {interaction.utilisateur?.session || "-"}
                 </td>
-                <td className="border px-2 py-1 max-w-xs break-words">
+                <td className="shadow px-2 py-1 max-w-xs break-words">
                   {interaction.question_posee}
                 </td>
-                <td className="border px-2 py-1 whitespace-pre-line max-w-xs break-words">
+                <td className="shadow px-2 py-1 whitespace-pre-line max-w-xs break-words">
                   {interaction.reponse_envoyee}
                 </td>
-                <td className="border px-2 py-1">
+                <td className="shadow px-2 py-1">
                   {new Date(interaction.heure_date).toLocaleString("fr-CA")}
                 </td>
-                <td className="border px-2 py-1 text-center">
+                <td className="shadow px-2 py-1 text-center">
                   <button
                     onClick={() => handleDelete(interaction.id)}
-                    className="text-red-500 hover:underline"
+                    className="text-red-500 hover:underline hover:cursor-pointer"
                   >
                     Supprimer
                   </button>

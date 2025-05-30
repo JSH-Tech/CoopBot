@@ -9,13 +9,6 @@ const QuestionsListPage = () => {
     <div className="min-h-screen flex flex-col">
       {/* Barre de navigation */}
       <MenuModerateur />
-      <div className="w-full">
-        <div className="mx-auto px-4 py-4 flex justify-between items-center">
-          <div className="flex items-center space-x-4">
-            <LaCiteLogo />
-          </div>
-        </div>
-      </div>
 
       {/* Contenu principal */}
       <div className="flex-1 container mx-auto px-4 py-8">

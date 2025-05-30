@@ -126,7 +126,7 @@ export async function POST(request) {
 // GET: Vérifier l'authentification via le token en cookie
 export async function GET() {
   try {
-    const cookieStore = cookies();
+    const cookieStore = await cookies();
     const token = cookieStore.get("moderator_token")?.value;
 
     // Log pour déboguer

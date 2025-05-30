@@ -69,7 +69,6 @@ export function middleware(request) {
 // Configuration des routes correspondantes au middleware
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|favicon.ico).*)",
     "/questions-list/:path*",
     "/add-question/:path*",
     "/moderator/reset-password/:path*",
