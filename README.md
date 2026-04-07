@@ -2,6 +2,14 @@
 
 ![CoopBot Logo](readme-img.png)
 
+COOP-BOT – Web Chatbot Integration / Academic Project – 2025 
+
+Developed a chatbot solution integrated into a student platform  
+
+Focused on improving user interaction and automation  
+
+Worked with web technologies and backend logic  
+
 ## 1.2 Objectifs du projet
 - Développer un chatbot pour le service de placement
 - Interagir efficacement avec les utilisateurs en répondant aux questions sur le mode coopératif
